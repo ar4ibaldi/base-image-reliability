@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Data exactly as downloaded (too large, can be re-downloaded with scripts/fetch_data.py)
+data/raw/
+
+# Local files
+.DS_Store
+.env
+PROJECT_NOTES.md
