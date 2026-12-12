@@ -2,10 +2,11 @@
 
 **Fixed on 29 November 2026, before any data was collected.**
 
-> **Revised on 11 and 12 December 2026,** before the analysis data set was built. The original text below is kept
+> **Revised on 11 and 12 December 2026,** before any hypothesis was tested. The original text below is kept
 > unchanged as a record, so it still mentions things that are no longer part of the study, such as .NET images and
 > vulnerability scans. **The hypotheses the analysis follows are in
-> [Deviations → Revision 1](#revision-1--11-and-12-december-2026).**
+> [Deviations → Revision 1](#revision-1--11-and-12-december-2026),** with one rule about observation gaps changed in
+> [Revision 2](#revision-2--12-december-2026).
 
 These hypotheses, the measures and the tests are written down before the data is seen, so the data
 cannot influence what we decide to test. If something has to change later (for example because a
@@ -335,3 +336,37 @@ coverage of the scanner's database. This is left for future work.
 - A non-significant result is not read as "no difference".
 - Random seeds are fixed. The data is observational, so associations are not interpreted as causes.
 - **The method is frozen with this revision.** Any later change is added below with its date and reason.
+  The rule for *Gaps* was changed in Revision 2.
+
+### Revision 2 — 12 December 2026
+
+**One rule changed: how observation gaps are detected.** The hypotheses, measures and tests are the same.
+
+**Reason.** While the analysis tables were checked, ten retired tags had a different image on Docker Hub than the last one in
+repo-info, and all ten had been pushed between 15 and 22 July 2025. The cause is an outage: from **13 July to
+14 August 2025** (33 days) the bot kept committing other files, but did not update a single tag file. The old rule counted
+*any* commit, so it did not see this. Image changes that were found when the bot resumed were recorded on 14 August, not at
+their real publication times. Changes in between may have been missed entirely.
+
+**What was already known.** The analysis tables had been built once, and their row counts, the recorded times of the releases
+with a lag of more than 30 days, and the events of July and August 2025 had been looked at. No summary of the lags, rates or staleness by variant and no test
+had been calculated. The total numbers of rebuilds per variant had been seen earlier, while checking the event table.
+
+**New rule.**
+
+- A **gap** is a period of more than 24 hours in which no tag file of any repository in repo-info was updated. Most gaps are quiet
+  weekends. As before, results that depend on an event in a gap are repeated without it. A change is recorded shortly *after* a gap,
+  so events up to 3 hours after its end are included.
+- A gap of more than 7 days is an **outage**. This limit is an operational definition for this study. There is only
+  one outage, and any limit between 6 and 32 days would give the same result, because the second-longest gap is 5.7 days. What happened in an outage is *unknown*, so
+  by the existing rule "time not recoverable" it is **missing**:
+  - H1, H2: releases first observed in the outage: Python 3.13.6, PHP 8.3.24 and 8.4.11, and six Java releases. H2 keeps 36 of its
+    37 release dates, and all 12 security dates. A release that was never observed counts as censored only until the outage began,
+    and as missing if that was less than 30 days after its release, because an image could have been published and replaced unseen;
+  - H3: releases whose window contains a part of the outage, because rebuilds may be unseen;
+  - H4: pairs in which the time of supersession, or the last change of one of the tags, cannot be known because of the outage. If the
+    outage lies between the last known change of the exact-version tag and the reference date, the pair is used only if Docker Hub still shows the same image.
+- The 3 hours are an allowance, not a proven limit. After the outage, the studied tags were updated within 11 seconds.
+- The outage affected the common observation mechanism, not a specific variant. The amount of unseen activity can still differ between
+  variants, because a variant that is rebuilt more often has more to lose. To avoid this bias, a release is excluded for all variants together in H1 and H3.
+
