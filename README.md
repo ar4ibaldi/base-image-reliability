@@ -4,9 +4,10 @@
 
 Final project for the **Data Science** course (SoftUni, AI & Machine Learning) by Gergana Bogdanova.
 
-> **Status:** work in progress. The hypotheses were written before any data was collected and revised
-> once, also before data collection, after a methodological review. See [HYPOTHESES.md](HYPOTHESES.md).
-> The analysis notebook, the code and the data will be added in later commits.
+> **Status:** work in progress. The original hypotheses were written on 29 November 2026. A preliminary check of the
+> data sources showed limitations in the original method, so the hypotheses and the scope were revised
+> before the analysis data set was built and before any hypothesis was tested. All changes
+> are documented in [HYPOTHESES.md](HYPOTHESES.md).
 
 ## Problem
 
@@ -33,9 +34,9 @@ in a given period. They are not a guarantee that any image is "safe".
 ## Research questions
 
 1. **Responsiveness:** after an upstream release, how long does it take until an image containing
-   it is available? Are PHP security releases published faster than regular ones?
+   it is available, and does this depend on the variant? Are PHP security releases published faster than regular ones?
 2. **Rebuild cadence:** how often are images rebuilt without a runtime change (usually to pick up
-   operating system updates), and does this depend on the repository and the variant?
+   operating system updates), and does this depend on the variant (Debian, slim, Alpine)?
 3. **Pinned vs. floating tags:** what happens to a tag that pins an exact version (for example
    `python:3.13.1`) once a newer version is released? Does it become staler than the floating tag
    (`python:3.13`)?
@@ -44,19 +45,24 @@ The formal hypotheses, how each is measured and which test is used are in [HYPOT
 
 ## Scope
 
-The study covers the **Docker Official Images**, the only image programme for which a reliable
-history of published images is publicly available (see *Data sources*).
+The study covers the **Docker Official Images**, because the public `docker-library/repo-info` repository
+gives a consistent historical record of image metadata for all selected repositories (see *Data sources*).
 
 | Language | Repository | Maintainer | Variants studied (`linux/amd64`) |
 |---|---|---|---|
 | Python | `python` | Docker Official Images team | default (Debian), `slim`, `alpine` |
 | PHP | `php` | Docker Official Images team | `cli` on Debian and on Alpine |
-| Java | `eclipse-temurin` | Eclipse Adoptium | JRE on the default Linux distribution |
-| Java | `amazoncorretto` | Amazon | closest JRE equivalent on the default Linux distribution |
+| Java | `eclipse-temurin` | Eclipse Adoptium | `21-jre`: JRE on Ubuntu, branches 11, 17, 21 |
+| Java | `amazoncorretto` | Amazon | `21-al2023-headless`: headless runtime on Amazon Linux 2023, branches 11, 17, 21 |
+
+Variants are compared statistically within Python and within PHP. Java is a descriptive case study.
+
+**Observation period:** stable patch releases from 1 January 2024 to 31 October 2026, with images observed
+until 11 December 2026. The full inclusion criteria are in [HYPOTHESES.md](HYPOTHESES.md).
 
 **Not included, and why:** .NET images (Microsoft Container Registry), Red Hat UBI, Chainguard and
-Google distroless images. Their registries show only the current state of each tag, so their
-history, and therefore their maintenance behaviour over time, cannot be measured in the same way.
+Google distroless images. No equivalent historical data was identified for them within the scope of this
+project, so their maintenance over time cannot be measured in the same way.
 This is a limitation of the study, discussed in the notebook.
 
 ## Data sources
@@ -71,13 +77,15 @@ version, tag and date.
 | php.net releases API | Release dates of PHP versions, and which releases are security releases |
 | Eclipse Adoptium API | Release dates of Temurin binaries |
 | GitHub releases of `corretto/corretto-NN` | Release dates of Amazon Corretto binaries |
+| Docker Hub API | Current state of a tag, to check whether an old tag changed after repo-info stopped listing it |
 | endoflife.date API | Support and end-of-life dates of runtime branches |
 
 An earlier version of this README stated that the git history of `docker-library/official-images`
 records every rebuild. That was wrong: an official image is also rebuilt when its parent image is
 updated, without any commit there. This is why repo-info is used instead. Its git history also needs
 care: a commit is made when *any* platform changes, so only changes of the `linux/amd64` image are
-counted (for `python:3.13.1-slim`: 49 commits, but only 5 changes of the `linux/amd64` image).
+counted (for `python:3.13.1-slim`: 49 commits, but only 5 different `linux/amd64` images, which means 4 rebuilds). It is a record of observations, so an
+image replaced between two observations is not seen.
 
 ## Related work
 
