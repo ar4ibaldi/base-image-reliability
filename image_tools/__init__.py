@@ -5,4 +5,6 @@ Modules:
     repo_info  read the history of Docker Official Images from docker-library/repo-info
     download   download JSON, keep the raw files and record where they came from
     releases   upstream release dates and support dates in one table
+    dockerhub  current state of retired tags on Docker Hub
+    prepare    inclusion rules and the analysis tables for H1-H4
 """

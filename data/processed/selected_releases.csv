@@ -1,0 +1,732 @@
+repository,language,runtime_distribution,branch,version,released_at,precision,security,source,selection
+amazoncorretto,Java,Amazon Corretto,11,11.0.2.9.1,2019-02-18 19:13:11+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,8,8.202.08.2,2019-02-20 18:44:23+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,11,11.0.2.9.2,2019-03-19 19:43:41+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,11,11.0.2.9.3,2019-03-19 21:00:01+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,11,11.0.3.7.1,2019-04-17 19:37:31+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,8,8.212.04.2,2019-04-21 07:38:41+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,11,11.0.4.11.1,2019-07-16 22:10:11+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,8,8.222.10.1,2019-07-16 22:33:54+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,8,8.222.10.3,2019-07-16 23:03:02+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,8,8.222.10.4,2019-07-31 23:11:31+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,8,8.232.09.1,2019-10-15 20:32:32+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,11,11.0.5.10.1,2019-10-15 20:33:25+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,11,11.0.5.10.2,2019-11-21 21:39:01+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,8,8.232.09.2,2019-11-21 21:44:12+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,8,8.242.07.1,2020-01-15 01:28:22+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,11,11.0.6.10.1,2020-01-15 01:33:53+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,11,11.0.6.10.1-1,2020-01-17 01:26:46+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,8,8.242.08.1,2020-01-19 05:06:28+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,11,11.0.6.10.1-2,2020-01-23 23:43:44+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,8,8.242.08.1-1,2020-02-06 01:10:07+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,8,8.242.08.2,2020-03-10 23:46:07+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,8,8.252.09.1,2020-04-14 22:25:47+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,11,11.0.7.10.1,2020-04-14 22:37:33+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,8,8.252.09.2,2020-04-18 01:13:16+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,11,11.0.7.10.1-1,2020-04-23 03:10:01+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,8,8.262.10.1,2020-07-14 21:43:38+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,11,11.0.8.10.1,2020-07-14 22:07:41+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,8,8.262.10.2,2020-07-14 22:50:51+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,8,8.265.01.1,2020-07-29 21:44:10+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,8,8.265.01.2,2020-07-29 21:44:14+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,11,11.0.9.11.1,2020-10-21 08:15:08+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,8,8.272.10.1,2020-10-21 17:13:00+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,8,8.272.10.2,2020-10-21 17:13:04+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,11,11.0.9.11.2,2020-10-23 04:09:53+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,8,8.272.10.3,2020-10-23 19:12:38+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,8,8.272.10.4,2020-10-23 19:14:47+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,11,11.0.9.12.1,2020-11-05 03:43:17+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,8,8.275.01.1,2020-11-06 22:21:38+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,8,8.275.01.2,2020-11-06 22:26:43+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,11,11.0.10.9.1,2021-01-19 20:26:46+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,8,8.282.08.1,2021-01-19 20:40:53+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,8,8.292.10.1,2021-04-20 17:54:10+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,11,11.0.11.9.1,2021-04-20 19:20:47+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,8,8.292.10.2,2021-05-28 22:56:22+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,11,11.0.12.7.1,2021-07-20 18:28:26+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,11,11.0.12.7.2,2021-07-20 18:45:45+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,8,8.302.08.1,2021-07-20 20:35:03+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,17,17.0.0.35.1,2021-08-24 04:51:09+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,17,17.0.0.35.2,2021-09-16 21:04:55+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,8,8.312.07.1,2021-10-19 18:03:00+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,11,11.0.13.8.1,2021-10-19 18:14:02+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,17,17.0.1.12.1,2021-10-22 21:34:00+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,11,11.0.14.9.1,2022-01-18 17:57:31+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,8,8.322.06.1,2022-01-18 18:01:00+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,17,17.0.2.8.1,2022-01-18 18:05:53+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,8,8.322.06.2,2022-01-19 02:58:15+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,11,11.0.14.10.1,2022-02-10 01:43:36+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,8,8.322.06.4,2022-02-18 19:47:28+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,11,11.0.15.9.1,2022-04-19 16:41:23+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,8,8.332.08.1,2022-04-19 16:45:44+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,17,17.0.3.6.1,2022-04-19 16:51:52+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,17,17.0.4.8.1,2022-07-19 19:29:35+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,11,11.0.16.8.1,2022-07-19 19:37:47+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,8,8.342.07.1,2022-07-19 19:51:06+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,8,8.342.07.3,2022-07-22 16:54:49+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,8,8.342.07.4,2022-07-28 19:10:46+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,11,11.0.16.8.3,2022-07-29 00:19:13+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,17,17.0.4.9.1,2022-08-16 03:44:26+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,11,11.0.16.9.1,2022-08-16 04:07:19+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,8,8.352.08.1,2022-10-18 19:21:23+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,11,11.0.17.8.1,2022-10-18 19:45:00+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,17,17.0.5.8.1,2022-10-18 19:51:13+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,11,11.0.18.10.1,2023-01-17 23:24:45+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,17,17.0.6.10.1,2023-01-17 23:29:59+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,8,8.362.08.1,2023-01-18 00:05:54+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,8,8.372.07.1,2023-04-19 00:03:05+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,11,11.0.19.7.1,2023-04-19 00:06:33+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,17,17.0.7.7.1,2023-04-19 00:15:04+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,8,8.382.05.1,2023-07-18 16:38:56+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,11,11.0.20.8.1,2023-07-18 16:42:49+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,17,17.0.8.7.1,2023-07-18 16:47:05+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,11,11.0.20.9.1,2023-08-23 00:06:55+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,17,17.0.8.8.1,2023-08-23 00:13:52+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,21,21.0.0.35.1,2023-08-25 01:04:26+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,8,8.392.08.1,2023-10-17 21:13:22+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,11,11.0.21.9.1,2023-10-17 21:17:33+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,17,17.0.9.8.1,2023-10-17 21:21:17+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,21,21.0.1.12.1,2023-10-17 21:25:27+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,8,8.402.06.1,2024-01-16 23:07:31+00:00,second,,github.com/corretto,Java branch not studied
+amazoncorretto,Java,Amazon Corretto,11,11.0.22.7.1,2024-01-16 23:13:16+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,8,8.402.07.1,2024-01-16 23:16:58+00:00,second,,github.com/corretto,Java branch not studied
+amazoncorretto,Java,Amazon Corretto,17,17.0.10.7.1,2024-01-16 23:20:03+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,21,21.0.2.13.1,2024-01-16 23:23:16+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,8,8.402.08.1,2024-01-19 17:18:50+00:00,second,,github.com/corretto,Java branch not studied
+amazoncorretto,Java,Amazon Corretto,21,21.0.2.14.1,2024-02-09 19:52:41+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,17,17.0.10.8.1,2024-02-09 22:30:22+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,8,8.412.08.1,2024-04-16 18:42:21+00:00,second,,github.com/corretto,Java branch not studied
+amazoncorretto,Java,Amazon Corretto,11,11.0.23.9.1,2024-04-16 18:51:49+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,17,17.0.11.9.1,2024-04-16 19:00:32+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,21,21.0.3.9.1,2024-04-16 20:49:54+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,8,8.422.05.1,2024-07-16 16:22:06+00:00,second,,github.com/corretto,Java branch not studied
+amazoncorretto,Java,Amazon Corretto,11,11.0.24.8.1,2024-07-16 16:32:44+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,17,17.0.12.7.1,2024-07-16 16:36:27+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,21,21.0.4.7.1,2024-07-16 16:47:03+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,8,8.432.06.1,2024-10-16 01:07:39+00:00,second,,github.com/corretto,Java branch not studied
+amazoncorretto,Java,Amazon Corretto,11,11.0.25.9.1,2024-10-16 01:12:12+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,17,17.0.13.11.1,2024-10-16 01:17:33+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,21,21.0.5.11.1,2024-10-16 01:23:15+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,8,8.442.06.1,2025-01-21 19:56:33+00:00,second,,github.com/corretto,Java branch not studied
+amazoncorretto,Java,Amazon Corretto,11,11.0.26.4.1,2025-01-21 20:06:05+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,17,17.0.14.7.1,2025-01-21 20:19:16+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,21,21.0.6.7.1,2025-01-21 20:30:34+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,8,8.452.09.1,2025-04-15 19:13:53+00:00,second,,github.com/corretto,Java branch not studied
+amazoncorretto,Java,Amazon Corretto,11,11.0.27.6.1,2025-04-15 19:36:06+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,17,17.0.15.6.1,2025-04-15 19:39:57+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,21,21.0.7.6.1,2025-04-15 19:44:57+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,8,8.452.09.2,2025-05-02 20:43:55+00:00,second,,github.com/corretto,Java branch not studied
+amazoncorretto,Java,Amazon Corretto,8,8.462.08.1,2025-07-16 01:04:19+00:00,second,,github.com/corretto,Java branch not studied
+amazoncorretto,Java,Amazon Corretto,11,11.0.28.6.1,2025-07-16 01:12:19+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,17,17.0.16.8.1,2025-07-16 01:15:19+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,21,21.0.8.9.1,2025-07-16 01:17:49+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,25,25.0.0.36.2,2025-09-16 21:33:42+00:00,second,,github.com/corretto,Java branch not studied
+amazoncorretto,Java,Amazon Corretto,8,8.472.08.1,2025-10-21 18:24:27+00:00,second,,github.com/corretto,Java branch not studied
+amazoncorretto,Java,Amazon Corretto,11,11.0.29.7.1,2025-10-21 18:28:36+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,17,17.0.17.10.1,2025-10-21 18:32:03+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,21,21.0.9.10.1,2025-10-21 18:35:39+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,25,25.0.1.8.1,2025-10-21 18:39:00+00:00,second,,github.com/corretto,Java branch not studied
+amazoncorretto,Java,Amazon Corretto,21,21.0.9.11.1,2025-11-04 01:05:14+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,25,25.0.1.9.1,2025-11-04 01:39:57+00:00,second,,github.com/corretto,Java branch not studied
+amazoncorretto,Java,Amazon Corretto,8,8.482.08.1,2026-01-20 22:02:42+00:00,second,,github.com/corretto,Java branch not studied
+amazoncorretto,Java,Amazon Corretto,11,11.0.30.7.1,2026-01-20 22:07:02+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,17,17.0.18.8.1,2026-01-20 22:09:13+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,21,21.0.10.7.1,2026-01-20 22:12:18+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,25,25.0.2.10.1,2026-01-20 22:13:57+00:00,second,,github.com/corretto,Java branch not studied
+amazoncorretto,Java,Amazon Corretto,17,17.0.18.9.1,2026-01-29 19:52:09+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,8,8.492.09.1,2026-04-22 01:00:05+00:00,second,,github.com/corretto,Java branch not studied
+amazoncorretto,Java,Amazon Corretto,11,11.0.31.11.1,2026-04-22 01:10:02+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,17,17.0.19.10.1,2026-04-22 01:32:05+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,21,21.0.11.10.1,2026-04-22 01:42:33+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,25,25.0.3.9.1,2026-04-22 01:55:46+00:00,second,,github.com/corretto,Java branch not studied
+amazoncorretto,Java,Amazon Corretto,8,8.492.09.2,2026-05-07 22:24:19+00:00,second,,github.com/corretto,Java branch not studied
+amazoncorretto,Java,Amazon Corretto,8,8.502.07.1,2026-07-22 00:12:47+00:00,second,,github.com/corretto,Java branch not studied
+amazoncorretto,Java,Amazon Corretto,17,17.0.20.8.1,2026-07-22 00:40:21+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,21,21.0.12.8.1,2026-07-22 00:45:38+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,11,11.0.32.9.1,2026-07-22 02:22:55+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,25,25.0.4.7.1,2026-07-22 02:31:49+00:00,second,,github.com/corretto,Java branch not studied
+amazoncorretto,Java,Amazon Corretto,8,8.504.01.1,2026-08-18 20:21:16+00:00,second,,github.com/corretto,Java branch not studied
+amazoncorretto,Java,Amazon Corretto,11,11.0.32.10.1,2026-08-18 20:43:05+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,17,17.0.20.10.1,2026-08-18 20:58:06+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,21,21.0.12.9.1,2026-08-18 21:10:08+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,25,25.0.4.8.1,2026-08-18 21:24:03+00:00,second,,github.com/corretto,Java branch not studied
+amazoncorretto,Java,Amazon Corretto,11,11.0.32.12.1,2026-09-25 23:55:17+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,17,17.0.20.12.1,2026-09-26 00:02:19+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,21,21.0.12.12.1,2026-09-26 00:05:40+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,25,25.0.4.10.1,2026-09-26 00:10:41+00:00,second,,github.com/corretto,Java branch not studied
+amazoncorretto,Java,Amazon Corretto,8,8.504.04.1,2026-10-01 02:10:28+00:00,second,,github.com/corretto,Java branch not studied
+amazoncorretto,Java,Amazon Corretto,8,8.504.05.1,2026-10-13 17:50:54+00:00,second,,github.com/corretto,Java branch not studied
+amazoncorretto,Java,Amazon Corretto,11,11.0.32.13.1,2026-10-13 18:17:53+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,17,17.0.20.13.1,2026-10-13 18:56:51+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,21,21.0.12.13.1,2026-10-13 19:05:14+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,25,25.0.4.11.1,2026-10-13 19:25:13+00:00,second,,github.com/corretto,Java branch not studied
+amazoncorretto,Java,Amazon Corretto,8,8.512.08.1,2026-10-23 05:42:20+00:00,second,,github.com/corretto,Java branch not studied
+amazoncorretto,Java,Amazon Corretto,11,11.0.33.0.9,2026-10-23 05:43:06+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,17,17.0.21.0.10,2026-10-23 05:48:43+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,21,21.0.13.0.10,2026-10-23 05:53:31+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,25,25.0.5.0.9,2026-10-23 05:59:09+00:00,second,,github.com/corretto,Java branch not studied
+amazoncorretto,Java,Amazon Corretto,8,8.512.09.1,2026-10-26 23:53:13+00:00,second,,github.com/corretto,Java branch not studied
+amazoncorretto,Java,Amazon Corretto,11,11.0.33.0.10,2026-10-26 23:56:48+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,17,17.0.21.0.11,2026-10-27 00:02:58+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,21,21.0.13.0.11,2026-10-27 00:08:25+00:00,second,,github.com/corretto,included
+amazoncorretto,Java,Amazon Corretto,25,25.0.5.0.10,2026-10-27 00:34:39+00:00,second,,github.com/corretto,Java branch not studied
+amazoncorretto,Java,Amazon Corretto,25,25.0.5.1.2,2026-11-17 19:49:42+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,21,21.0.13.1.2,2026-11-17 20:04:17+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,17,17.0.21.1.2,2026-11-17 20:05:03+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,8,8.514.01.1,2026-11-18 01:23:48+00:00,second,,github.com/corretto,outside the period
+amazoncorretto,Java,Amazon Corretto,11,11.0.33.1.1,2026-11-18 01:24:48+00:00,second,,github.com/corretto,outside the period
+eclipse-temurin,Java,Eclipse Temurin,8,jdk8u302-b08,2021-07-29 19:22:38+00:00,second,,api.adoptium.net,outside the period
+eclipse-temurin,Java,Eclipse Temurin,11,jdk-11.0.12+7,2021-08-01 13:49:49+00:00,second,,api.adoptium.net,outside the period
+eclipse-temurin,Java,Eclipse Temurin,11,jdk-11.0.13+8,2021-10-21 21:55:18+00:00,second,,api.adoptium.net,outside the period
+eclipse-temurin,Java,Eclipse Temurin,8,jdk8u312-b07,2021-10-21 22:05:48+00:00,second,,api.adoptium.net,outside the period
+eclipse-temurin,Java,Eclipse Temurin,17,jdk-17.0.1+12,2021-10-27 13:36:51+00:00,second,,api.adoptium.net,outside the period
+eclipse-temurin,Java,Eclipse Temurin,11,jdk-11.0.14+9,2022-01-21 22:58:05+00:00,second,,api.adoptium.net,outside the period
+eclipse-temurin,Java,Eclipse Temurin,8,jdk8u322-b06,2022-01-25 15:24:46+00:00,second,,api.adoptium.net,outside the period
+eclipse-temurin,Java,Eclipse Temurin,17,jdk-17.0.2+8,2022-01-27 21:30:36+00:00,second,,api.adoptium.net,outside the period
+eclipse-temurin,Java,Eclipse Temurin,11,jdk-11.0.14.1+1,2022-02-10 12:24:13+00:00,second,,api.adoptium.net,outside the period
+eclipse-temurin,Java,Eclipse Temurin,17,jdk-17.0.3+7,2022-04-21 16:51:31+00:00,second,,api.adoptium.net,outside the period
+eclipse-temurin,Java,Eclipse Temurin,11,jdk-11.0.15+10,2022-04-22 15:05:55+00:00,second,,api.adoptium.net,outside the period
+eclipse-temurin,Java,Eclipse Temurin,8,jdk8u332-b09,2022-04-27 16:48:29+00:00,second,,api.adoptium.net,outside the period
+eclipse-temurin,Java,Eclipse Temurin,17,jdk-17.0.4+8,2022-07-21 13:08:52+00:00,second,,api.adoptium.net,outside the period
+eclipse-temurin,Java,Eclipse Temurin,11,jdk-11.0.16+8,2022-07-21 13:26:33+00:00,second,,api.adoptium.net,outside the period
+eclipse-temurin,Java,Eclipse Temurin,8,jdk8u342-b07,2022-07-25 12:49:43+00:00,second,,api.adoptium.net,outside the period
+eclipse-temurin,Java,Eclipse Temurin,8,jdk8u345-b01,2022-08-04 20:29:04+00:00,second,,api.adoptium.net,outside the period
+eclipse-temurin,Java,Eclipse Temurin,11,jdk-11.0.16.1+1,2022-08-19 17:25:17+00:00,second,,api.adoptium.net,outside the period
+eclipse-temurin,Java,Eclipse Temurin,17,jdk-17.0.4.1+1,2022-08-23 11:22:36+00:00,second,,api.adoptium.net,outside the period
+eclipse-temurin,Java,Eclipse Temurin,11,jdk-11.0.17+8,2022-10-25 09:25:08+00:00,second,,api.adoptium.net,outside the period
+eclipse-temurin,Java,Eclipse Temurin,8,jdk8u352-b08,2022-10-25 11:41:13+00:00,second,,api.adoptium.net,outside the period
+eclipse-temurin,Java,Eclipse Temurin,17,jdk-17.0.5+8,2022-10-25 11:53:20+00:00,second,,api.adoptium.net,outside the period
+eclipse-temurin,Java,Eclipse Temurin,17,jdk-17.0.6+10,2023-01-19 14:21:12+00:00,second,,api.adoptium.net,outside the period
+eclipse-temurin,Java,Eclipse Temurin,11,jdk-11.0.18+10,2023-01-19 21:45:25+00:00,second,,api.adoptium.net,outside the period
+eclipse-temurin,Java,Eclipse Temurin,8,jdk8u362-b09,2023-01-20 15:38:33+00:00,second,,api.adoptium.net,outside the period
+eclipse-temurin,Java,Eclipse Temurin,17,jdk-17.0.7+7,2023-04-19 13:34:51+00:00,second,,api.adoptium.net,outside the period
+eclipse-temurin,Java,Eclipse Temurin,11,jdk-11.0.19+7,2023-04-19 15:13:47+00:00,second,,api.adoptium.net,outside the period
+eclipse-temurin,Java,Eclipse Temurin,8,jdk8u372-b07,2023-04-20 17:44:02+00:00,second,,api.adoptium.net,outside the period
+eclipse-temurin,Java,Eclipse Temurin,17,jdk-17.0.8+7,2023-07-20 09:58:01+00:00,second,,api.adoptium.net,outside the period
+eclipse-temurin,Java,Eclipse Temurin,11,jdk-11.0.20+8,2023-07-20 10:16:48+00:00,second,,api.adoptium.net,outside the period
+eclipse-temurin,Java,Eclipse Temurin,8,jdk8u382-b05,2023-07-21 15:59:31+00:00,second,,api.adoptium.net,outside the period
+eclipse-temurin,Java,Eclipse Temurin,17,jdk-17.0.8.1+1,2023-08-29 13:10:18+00:00,second,,api.adoptium.net,outside the period
+eclipse-temurin,Java,Eclipse Temurin,11,jdk-11.0.20.1+1,2023-08-29 14:10:55+00:00,second,,api.adoptium.net,outside the period
+eclipse-temurin,Java,Eclipse Temurin,11,jdk-11.0.21+9,2023-10-18 15:19:20+00:00,second,,api.adoptium.net,outside the period
+eclipse-temurin,Java,Eclipse Temurin,17,jdk-17.0.9+9,2023-10-19 17:48:32+00:00,second,,api.adoptium.net,outside the period
+eclipse-temurin,Java,Eclipse Temurin,8,jdk8u392-b08,2023-10-19 18:08:54+00:00,second,,api.adoptium.net,outside the period
+eclipse-temurin,Java,Eclipse Temurin,21,jdk-21.0.1+12,2023-10-24 09:03:26+00:00,second,,api.adoptium.net,outside the period
+eclipse-temurin,Java,Eclipse Temurin,17,jdk-17.0.10+7,2024-01-17 15:45:20+00:00,second,,api.adoptium.net,included
+eclipse-temurin,Java,Eclipse Temurin,11,jdk-11.0.22+7,2024-01-18 15:02:29+00:00,second,,api.adoptium.net,included
+eclipse-temurin,Java,Eclipse Temurin,21,jdk-21.0.2+13,2024-01-18 15:30:24+00:00,second,,api.adoptium.net,included
+eclipse-temurin,Java,Eclipse Temurin,8,jdk8u402-b06,2024-01-19 15:54:22+00:00,second,,api.adoptium.net,Java branch not studied
+eclipse-temurin,Java,Eclipse Temurin,17,jdk-17.0.11+9,2024-04-18 12:06:43+00:00,second,,api.adoptium.net,included
+eclipse-temurin,Java,Eclipse Temurin,8,jdk8u412-b08,2024-04-18 17:04:04+00:00,second,,api.adoptium.net,Java branch not studied
+eclipse-temurin,Java,Eclipse Temurin,11,jdk-11.0.23+9,2024-04-18 17:12:39+00:00,second,,api.adoptium.net,included
+eclipse-temurin,Java,Eclipse Temurin,21,jdk-21.0.3+9,2024-04-18 17:23:34+00:00,second,,api.adoptium.net,included
+eclipse-temurin,Java,Eclipse Temurin,21,jdk-21.0.4+7,2024-07-17 15:29:34+00:00,second,,api.adoptium.net,included
+eclipse-temurin,Java,Eclipse Temurin,17,jdk-17.0.12+7,2024-07-17 15:37:00+00:00,second,,api.adoptium.net,included
+eclipse-temurin,Java,Eclipse Temurin,11,jdk-11.0.24+8,2024-07-17 21:00:29+00:00,second,,api.adoptium.net,included
+eclipse-temurin,Java,Eclipse Temurin,8,jdk8u422-b05,2024-07-18 20:33:44+00:00,second,,api.adoptium.net,Java branch not studied
+eclipse-temurin,Java,Eclipse Temurin,21,jdk-21.0.5+11,2024-10-16 16:34:23+00:00,second,,api.adoptium.net,included
+eclipse-temurin,Java,Eclipse Temurin,11,jdk-11.0.25+9,2024-10-17 13:12:47+00:00,second,,api.adoptium.net,included
+eclipse-temurin,Java,Eclipse Temurin,17,jdk-17.0.13+11,2024-10-17 14:48:53+00:00,second,,api.adoptium.net,included
+eclipse-temurin,Java,Eclipse Temurin,8,jdk8u432-b06,2024-10-18 12:58:56+00:00,second,,api.adoptium.net,Java branch not studied
+eclipse-temurin,Java,Eclipse Temurin,21,jdk-21.0.6+7,2025-01-22 17:42:31+00:00,second,,api.adoptium.net,included
+eclipse-temurin,Java,Eclipse Temurin,17,jdk-17.0.14+7,2025-01-23 09:18:30+00:00,second,,api.adoptium.net,included
+eclipse-temurin,Java,Eclipse Temurin,11,jdk-11.0.26+4,2025-01-23 13:52:43+00:00,second,,api.adoptium.net,included
+eclipse-temurin,Java,Eclipse Temurin,8,jdk8u442-b06,2025-01-23 18:34:29+00:00,second,,api.adoptium.net,Java branch not studied
+eclipse-temurin,Java,Eclipse Temurin,21,jdk-21.0.7+6,2025-04-16 14:21:40+00:00,second,,api.adoptium.net,included
+eclipse-temurin,Java,Eclipse Temurin,17,jdk-17.0.15+6,2025-04-16 14:31:40+00:00,second,,api.adoptium.net,included
+eclipse-temurin,Java,Eclipse Temurin,11,jdk-11.0.27+6,2025-04-17 08:04:22+00:00,second,,api.adoptium.net,included
+eclipse-temurin,Java,Eclipse Temurin,8,jdk8u452-b09,2025-04-17 13:29:26+00:00,second,,api.adoptium.net,Java branch not studied
+eclipse-temurin,Java,Eclipse Temurin,21,jdk-21.0.8+9,2025-07-17 08:02:15+00:00,second,,api.adoptium.net,included
+eclipse-temurin,Java,Eclipse Temurin,17,jdk-17.0.16+8,2025-07-17 18:20:10+00:00,second,,api.adoptium.net,included
+eclipse-temurin,Java,Eclipse Temurin,11,jdk-11.0.28+6,2025-07-18 23:09:48+00:00,second,,api.adoptium.net,included
+eclipse-temurin,Java,Eclipse Temurin,8,jdk8u462-b08,2025-07-21 16:54:31+00:00,second,,api.adoptium.net,Java branch not studied
+eclipse-temurin,Java,Eclipse Temurin,21,jdk-21.0.9+10,2025-10-23 19:54:37+00:00,second,,api.adoptium.net,included
+eclipse-temurin,Java,Eclipse Temurin,17,jdk-17.0.17+10,2025-10-23 20:16:59+00:00,second,,api.adoptium.net,included
+eclipse-temurin,Java,Eclipse Temurin,25,jdk-25.0.1+8,2025-10-24 08:13:58+00:00,second,,api.adoptium.net,Java branch not studied
+eclipse-temurin,Java,Eclipse Temurin,8,jdk8u472-b08,2025-10-24 18:35:38+00:00,second,,api.adoptium.net,Java branch not studied
+eclipse-temurin,Java,Eclipse Temurin,11,jdk-11.0.29+7,2025-10-27 14:55:01+00:00,second,,api.adoptium.net,included
+eclipse-temurin,Java,Eclipse Temurin,21,jdk-21.0.10+7,2026-01-21 11:30:56+00:00,second,,api.adoptium.net,included
+eclipse-temurin,Java,Eclipse Temurin,17,jdk-17.0.18+8,2026-01-21 14:08:41+00:00,second,,api.adoptium.net,included
+eclipse-temurin,Java,Eclipse Temurin,25,jdk-25.0.2+10,2026-01-22 08:56:31+00:00,second,,api.adoptium.net,Java branch not studied
+eclipse-temurin,Java,Eclipse Temurin,11,jdk-11.0.30+7,2026-01-26 13:08:11+00:00,second,,api.adoptium.net,included
+eclipse-temurin,Java,Eclipse Temurin,8,jdk8u482-b08,2026-01-26 13:12:32+00:00,second,,api.adoptium.net,Java branch not studied
+eclipse-temurin,Java,Eclipse Temurin,25,jdk-25.0.3+9,2026-04-22 10:12:00+00:00,second,,api.adoptium.net,Java branch not studied
+eclipse-temurin,Java,Eclipse Temurin,17,jdk-17.0.19+10,2026-04-22 16:14:09+00:00,second,,api.adoptium.net,included
+eclipse-temurin,Java,Eclipse Temurin,21,jdk-21.0.11+10,2026-04-23 06:32:33+00:00,second,,api.adoptium.net,included
+eclipse-temurin,Java,Eclipse Temurin,11,jdk-11.0.31+11,2026-04-28 07:54:21+00:00,second,,api.adoptium.net,included
+eclipse-temurin,Java,Eclipse Temurin,8,jdk8u492-b09,2026-04-29 15:37:45+00:00,second,,api.adoptium.net,Java branch not studied
+eclipse-temurin,Java,Eclipse Temurin,11,jdk-11.0.32+9,2026-07-24 15:48:28+00:00,second,,api.adoptium.net,included
+eclipse-temurin,Java,Eclipse Temurin,21,jdk-21.0.12+8,2026-07-24 15:51:55+00:00,second,,api.adoptium.net,included
+eclipse-temurin,Java,Eclipse Temurin,17,jdk-17.0.20+8,2026-07-24 17:14:15+00:00,second,,api.adoptium.net,included
+eclipse-temurin,Java,Eclipse Temurin,25,jdk-25.0.4+7,2026-07-27 17:54:20+00:00,second,,api.adoptium.net,Java branch not studied
+eclipse-temurin,Java,Eclipse Temurin,8,jdk8u502-b07,2026-07-31 10:00:51+00:00,second,,api.adoptium.net,Java branch not studied
+eclipse-temurin,Java,Eclipse Temurin,21,jdk-21.0.12.1+1,2026-08-19 12:10:19+00:00,second,,api.adoptium.net,included
+eclipse-temurin,Java,Eclipse Temurin,17,jdk-17.0.20.1+1,2026-08-19 13:28:29+00:00,second,,api.adoptium.net,included
+eclipse-temurin,Java,Eclipse Temurin,25,jdk-25.0.4.1+1,2026-08-19 14:49:26+00:00,second,,api.adoptium.net,Java branch not studied
+eclipse-temurin,Java,Eclipse Temurin,11,jdk-11.0.32.1+1,2026-08-24 08:23:33+00:00,second,,api.adoptium.net,included
+eclipse-temurin,Java,Eclipse Temurin,8,jdk8u504-b01,2026-08-25 08:14:42+00:00,second,,api.adoptium.net,Java branch not studied
+eclipse-temurin,Java,Eclipse Temurin,25,jdk-25.0.5+8,2026-10-22 08:18:33+00:00,second,,api.adoptium.net,Java branch not studied
+eclipse-temurin,Java,Eclipse Temurin,21,jdk-21.0.13+9,2026-10-22 08:58:06+00:00,second,,api.adoptium.net,included
+eclipse-temurin,Java,Eclipse Temurin,17,jdk-17.0.21+9,2026-10-22 17:28:09+00:00,second,,api.adoptium.net,included
+eclipse-temurin,Java,Eclipse Temurin,11,jdk-11.0.33+10,2026-11-04 09:48:49+00:00,second,,api.adoptium.net,outside the period
+eclipse-temurin,Java,Eclipse Temurin,8,jdk8u512-b09,2026-11-04 12:45:11+00:00,second,,api.adoptium.net,outside the period
+eclipse-temurin,Java,Eclipse Temurin,21,jdk-21.0.13.1+2,2026-11-18 15:41:19+00:00,second,,api.adoptium.net,outside the period
+eclipse-temurin,Java,Eclipse Temurin,25,jdk-25.0.5.1+2,2026-11-18 19:34:09+00:00,second,,api.adoptium.net,outside the period
+eclipse-temurin,Java,Eclipse Temurin,17,jdk-17.0.21.1+2,2026-11-18 20:39:00+00:00,second,,api.adoptium.net,outside the period
+eclipse-temurin,Java,Eclipse Temurin,8,jdk8u514-b01,2026-11-19 20:41:10+00:00,second,,api.adoptium.net,outside the period
+eclipse-temurin,Java,Eclipse Temurin,11,jdk-11.0.33.1+1,2026-11-20 09:09:28+00:00,second,,api.adoptium.net,outside the period
+php,PHP,PHP,8.0,8.0.0,2020-11-26 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.0,8.0.1,2021-01-07 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.0,8.0.2,2021-02-04 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.0,8.0.3,2021-03-04 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.0,8.0.5,2021-04-29 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.0,8.0.6,2021-05-06 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.0,8.0.7,2021-06-03 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.0,8.0.8,2021-07-01 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.0,8.0.9,2021-07-29 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.0,8.0.10,2021-08-26 00:00:00+00:00,day,True,php.net,outside the period
+php,PHP,PHP,8.0,8.0.11,2021-09-23 00:00:00+00:00,day,True,php.net,outside the period
+php,PHP,PHP,8.0,8.0.12,2021-10-21 00:00:00+00:00,day,True,php.net,outside the period
+php,PHP,PHP,8.0,8.0.13,2021-11-18 00:00:00+00:00,day,True,php.net,outside the period
+php,PHP,PHP,8.1,8.1.0,2021-11-25 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.1,8.1.1,2021-12-16 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.0,8.0.14,2021-12-16 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.1,8.1.2,2022-01-20 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.0,8.0.15,2022-01-20 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.1,8.1.3,2022-02-17 00:00:00+00:00,day,True,php.net,outside the period
+php,PHP,PHP,8.0,8.0.16,2022-02-17 00:00:00+00:00,day,True,php.net,outside the period
+php,PHP,PHP,8.0,8.0.17,2022-03-17 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.1,8.1.4,2022-03-17 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.1,8.1.5,2022-04-14 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.0,8.0.18,2022-04-14 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.0,8.0.19,2022-05-12 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.1,8.1.6,2022-05-12 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.1,8.1.7,2022-06-09 00:00:00+00:00,day,True,php.net,outside the period
+php,PHP,PHP,8.0,8.0.20,2022-06-09 00:00:00+00:00,day,True,php.net,outside the period
+php,PHP,PHP,8.1,8.1.8,2022-07-07 00:00:00+00:00,day,True,php.net,outside the period
+php,PHP,PHP,8.0,8.0.21,2022-07-07 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.0,8.0.22,2022-08-04 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.1,8.1.9,2022-08-04 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.0,8.0.23,2022-09-01 00:00:00+00:00,day,True,php.net,outside the period
+php,PHP,PHP,8.1,8.1.10,2022-09-01 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.1,8.1.11,2022-09-29 00:00:00+00:00,day,True,php.net,outside the period
+php,PHP,PHP,8.0,8.0.24,2022-09-29 00:00:00+00:00,day,True,php.net,outside the period
+php,PHP,PHP,8.0,8.0.25,2022-10-27 00:00:00+00:00,day,True,php.net,outside the period
+php,PHP,PHP,8.1,8.1.12,2022-10-27 00:00:00+00:00,day,True,php.net,outside the period
+php,PHP,PHP,8.0,8.0.26,2022-11-24 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.1,8.1.13,2022-11-24 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.2,8.2.0,2022-12-08 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.0,8.0.27,2023-01-05 00:00:00+00:00,day,True,php.net,outside the period
+php,PHP,PHP,8.1,8.1.14,2023-01-05 00:00:00+00:00,day,True,php.net,outside the period
+php,PHP,PHP,8.2,8.2.1,2023-01-05 00:00:00+00:00,day,True,php.net,outside the period
+php,PHP,PHP,8.1,8.1.15,2023-02-02 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.2,8.2.2,2023-02-02 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.0,8.0.28,2023-02-14 00:00:00+00:00,day,True,php.net,outside the period
+php,PHP,PHP,8.2,8.2.3,2023-02-14 00:00:00+00:00,day,True,php.net,outside the period
+php,PHP,PHP,8.1,8.1.16,2023-02-14 00:00:00+00:00,day,True,php.net,outside the period
+php,PHP,PHP,8.1,8.1.17,2023-03-16 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.2,8.2.4,2023-03-16 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.1,8.1.18,2023-04-13 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.2,8.2.5,2023-04-13 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.1,8.1.19,2023-05-11 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.2,8.2.6,2023-05-11 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.0,8.0.29,2023-06-08 00:00:00+00:00,day,True,php.net,outside the period
+php,PHP,PHP,8.1,8.1.20,2023-06-08 00:00:00+00:00,day,True,php.net,outside the period
+php,PHP,PHP,8.2,8.2.7,2023-06-08 00:00:00+00:00,day,True,php.net,outside the period
+php,PHP,PHP,8.2,8.2.8,2023-07-06 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.1,8.1.21,2023-07-06 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.0,8.0.30,2023-08-03 00:00:00+00:00,day,True,php.net,outside the period
+php,PHP,PHP,8.1,8.1.22,2023-08-03 00:00:00+00:00,day,True,php.net,outside the period
+php,PHP,PHP,8.2,8.2.9,2023-08-03 00:00:00+00:00,day,True,php.net,outside the period
+php,PHP,PHP,8.1,8.1.23,2023-08-31 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.2,8.2.10,2023-08-31 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.1,8.1.24,2023-09-28 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.2,8.2.11,2023-09-28 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.1,8.1.25,2023-10-26 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.2,8.2.12,2023-10-26 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.2,8.2.13,2023-11-23 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.1,8.1.26,2023-11-23 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.3,8.3.0,2023-11-23 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.1,8.1.27,2023-12-21 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.2,8.2.14,2023-12-21 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.3,8.3.1,2023-12-21 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.2,8.2.15,2024-01-18 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.3,8.3.2,2024-01-18 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.3,8.3.3,2024-02-15 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.2,8.2.16,2024-02-15 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.3,8.3.4,2024-03-14 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.2,8.2.17,2024-03-14 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.1,8.1.28,2024-04-11 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.3,8.3.6,2024-04-11 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.2,8.2.18,2024-04-11 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.2,8.2.19,2024-05-09 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.3,8.3.7,2024-05-09 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.1,8.1.29,2024-06-06 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.3,8.3.8,2024-06-06 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.2,8.2.20,2024-06-06 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.2,8.2.21,2024-07-04 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.3,8.3.9,2024-07-04 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.3,8.3.10,2024-08-01 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.2,8.2.22,2024-08-01 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.2,8.2.23,2024-08-29 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.3,8.3.11,2024-08-29 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.1,8.1.30,2024-09-26 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.2,8.2.24,2024-09-26 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.3,8.3.12,2024-09-26 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.3,8.3.13,2024-10-24 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.2,8.2.25,2024-10-24 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.1,8.1.31,2024-11-21 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.4,8.4.1,2024-11-21 00:00:00+00:00,day,True,php.net,branch not listed in all variants
+php,PHP,PHP,8.3,8.3.14,2024-11-21 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.2,8.2.26,2024-11-21 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.2,8.2.27,2024-12-19 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.4,8.4.2,2024-12-19 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.3,8.3.15,2024-12-19 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.3,8.3.16,2025-01-16 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.4,8.4.3,2025-01-16 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.4,8.4.4,2025-02-13 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.3,8.3.17,2025-02-13 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.1,8.1.32,2025-03-13 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.2,8.2.28,2025-03-13 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.4,8.4.5,2025-03-13 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.3,8.3.19,2025-03-13 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.3,8.3.20,2025-04-10 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.4,8.4.6,2025-04-10 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.3,8.3.21,2025-05-08 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.4,8.4.7,2025-05-08 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.3,8.3.22,2025-06-05 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.4,8.4.8,2025-06-05 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.1,8.1.33,2025-07-03 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.2,8.2.29,2025-07-03 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.4,8.4.10,2025-07-03 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.3,8.3.23,2025-07-03 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.3,8.3.24,2025-07-31 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.4,8.4.11,2025-07-31 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.3,8.3.25,2025-08-28 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.4,8.4.12,2025-08-28 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.3,8.3.26,2025-09-25 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.4,8.4.13,2025-09-25 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.4,8.4.14,2025-10-23 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.3,8.3.27,2025-10-23 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.4,8.4.15,2025-11-20 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.3,8.3.28,2025-11-20 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.5,8.5.0,2025-11-20 00:00:00+00:00,day,False,php.net,first release of a branch
+php,PHP,PHP,8.2,8.2.30,2025-12-18 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.5,8.5.1,2025-12-18 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.3,8.3.29,2025-12-18 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.4,8.4.16,2025-12-18 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.1,8.1.34,2025-12-18 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.3,8.3.30,2026-01-15 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.5,8.5.2,2026-01-15 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.4,8.4.17,2026-01-15 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.5,8.5.3,2026-02-12 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.4,8.4.18,2026-02-12 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.4,8.4.19,2026-03-12 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.5,8.5.4,2026-03-12 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.5,8.5.5,2026-04-09 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.4,8.4.20,2026-04-09 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.3,8.3.31,2026-05-07 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.2,8.2.31,2026-05-07 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.4,8.4.21,2026-05-07 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.5,8.5.6,2026-05-07 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.5,8.5.7,2026-06-04 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.4,8.4.22,2026-06-04 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.4,8.4.23,2026-07-02 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.3,8.3.32,2026-07-02 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.5,8.5.8,2026-07-02 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.2,8.2.32,2026-07-02 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.2,8.2.33,2026-07-30 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.3,8.3.33,2026-07-30 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.5,8.5.9,2026-07-30 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.4,8.4.24,2026-07-30 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.4,8.4.25,2026-08-27 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.5,8.5.10,2026-08-27 00:00:00+00:00,day,False,php.net,included
+php,PHP,PHP,8.5,8.5.11,2026-09-24 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.4,8.4.26,2026-09-24 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.3,8.3.35,2026-09-24 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.2,8.2.34,2026-09-24 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.5,8.5.12,2026-10-21 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.4,8.4.27,2026-10-21 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.3,8.3.36,2026-10-21 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.2,8.2.35,2026-10-21 00:00:00+00:00,day,True,php.net,included
+php,PHP,PHP,8.6,8.6.0,2026-11-19 00:00:00+00:00,day,False,php.net,outside the period
+php,PHP,PHP,8.5,8.5.13,2026-11-19 00:00:00+00:00,day,True,php.net,outside the period
+php,PHP,PHP,8.4,8.4.28,2026-11-19 00:00:00+00:00,day,True,php.net,outside the period
+php,PHP,PHP,8.3,8.3.37,2026-11-19 00:00:00+00:00,day,True,php.net,outside the period
+php,PHP,PHP,8.2,8.2.36,2026-11-19 00:00:00+00:00,day,True,php.net,outside the period
+python,Python,CPython,2.0,2.0.1,2001-06-22 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.2,2.2.0,2001-12-21 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.1,2.1.3,2002-04-09 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.2,2.2.1,2002-04-10 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.2,2.2.2,2002-10-14 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.2,2.2.3,2003-05-30 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.3,2.3.0,2003-07-29 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.3,2.3.1,2003-09-23 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.3,2.3.2,2003-10-03 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.3,2.3.3,2003-12-19 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.3,2.3.4,2004-05-27 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.4,2.4.0,2004-11-30 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.3,2.3.5,2005-02-08 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.4,2.4.1,2005-03-30 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.4,2.4.2,2005-09-27 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.4,2.4.3,2006-04-15 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.5,2.5.0,2006-09-19 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.4,2.4.4,2006-10-18 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.3,2.3.6,2006-11-01 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.5,2.5.1,2007-04-19 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.5,2.5.2,2008-02-21 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.3,2.3.7,2008-03-11 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.4,2.4.5,2008-03-11 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.6,2.6.0,2008-10-02 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.0,3.0.0,2008-12-03 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.6,2.6.1,2008-12-04 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.4,2.4.6,2008-12-19 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.5,2.5.3,2008-12-19 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.5,2.5.4,2008-12-23 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.0,3.0.1,2009-02-13 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.6,2.6.2,2009-04-14 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.1,3.1.0,2009-06-26 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.1,3.1.1,2009-08-17 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.6,2.6.3,2009-10-02 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.6,2.6.4,2009-10-26 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.5,2.5.5,2010-01-31 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.6,2.6.5,2010-03-18 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.1,3.1.2,2010-03-20 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.7,2.7.0,2010-07-03 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.6,2.6.6,2010-08-24 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.7,2.7.1,2010-11-27 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.1,3.1.3,2010-11-27 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.2,3.2.0,2011-02-20 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.5,2.5.6,2011-05-26 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.6,2.6.7,2011-06-03 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.7,2.7.2,2011-06-11 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.1,3.1.4,2011-06-11 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.2,3.2.1,2011-07-09 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.2,3.2.2,2011-09-03 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.7,2.7.3,2012-04-09 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.1,3.1.5,2012-04-09 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.6,2.6.8,2012-04-10 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.2,3.2.3,2012-04-10 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.3,3.3.0,2012-09-29 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.7,2.7.4,2013-04-06 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.2,3.2.4,2013-04-06 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.3,3.3.1,2013-04-06 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.7,2.7.5,2013-05-12 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.2,3.2.5,2013-05-15 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.3,3.3.2,2013-05-15 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.6,2.6.9,2013-10-29 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.7,2.7.6,2013-11-10 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.3,3.3.3,2013-11-17 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.3,3.3.4,2014-02-09 00:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.3,3.3.5,2014-03-09 11:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.4,3.4.0,2014-03-17 06:33:56+00:00,second,,python.org,outside the period
+python,Python,CPython,3.4,3.4.1,2014-05-19 05:28:37+00:00,second,,python.org,outside the period
+python,Python,CPython,2.7,2.7.7,2014-06-01 20:06:46+00:00,second,,python.org,outside the period
+python,Python,CPython,2.7,2.7.8,2014-07-02 04:42:26+00:00,second,,python.org,outside the period
+python,Python,CPython,3.2,3.2.6,2014-10-12 07:13:35+00:00,second,,python.org,outside the period
+python,Python,CPython,3.3,3.3.6,2014-10-12 07:17:26+00:00,second,,python.org,outside the period
+python,Python,CPython,3.4,3.4.2,2014-10-13 08:45:59+00:00,second,,python.org,outside the period
+python,Python,CPython,2.7,2.7.9,2014-12-10 16:12:27+00:00,second,,python.org,outside the period
+python,Python,CPython,3.4,3.4.3,2015-02-25 12:37:55+00:00,second,,python.org,outside the period
+python,Python,CPython,2.7,2.7.10,2015-05-23 23:37:37+00:00,second,,python.org,outside the period
+python,Python,CPython,3.5,3.5.0,2015-09-13 14:07:58+00:00,second,,python.org,outside the period
+python,Python,CPython,2.7,2.7.11,2015-12-05 22:03:05+00:00,second,,python.org,outside the period
+python,Python,CPython,3.5,3.5.1,2015-12-07 02:58:42+00:00,second,,python.org,outside the period
+python,Python,CPython,3.4,3.4.4,2015-12-21 06:23:24+00:00,second,,python.org,outside the period
+python,Python,CPython,2.7,2.7.12,2016-06-25 04:17:44+00:00,second,,python.org,outside the period
+python,Python,CPython,3.5,3.5.2,2016-06-27 02:14:53+00:00,second,,python.org,outside the period
+python,Python,CPython,3.4,3.4.5,2016-06-27 02:15:57+00:00,second,,python.org,outside the period
+python,Python,CPython,2.7,2.7.13,2016-12-17 21:29:04+00:00,second,,python.org,outside the period
+python,Python,CPython,3.6,3.6.0,2016-12-23 09:30:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.5,3.5.3,2017-01-17 08:24:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.4,3.4.6,2017-01-17 08:24:03+00:00,second,,python.org,outside the period
+python,Python,CPython,3.6,3.6.1,2017-03-21 23:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.6,3.6.2,2017-07-17 00:30:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.5,3.5.4,2017-08-08 10:52:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.4,3.4.7,2017-08-09 07:26:45+00:00,second,,python.org,outside the period
+python,Python,CPython,2.7,2.7.14,2017-09-16 18:29:18+00:00,second,,python.org,outside the period
+python,Python,CPython,3.3,3.3.7,2017-09-19 08:49:42+00:00,second,,python.org,outside the period
+python,Python,CPython,3.6,3.6.3,2017-10-03 19:30:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.6,3.6.4,2017-12-19 06:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.5,3.5.5,2018-02-05 00:27:09+00:00,second,,python.org,outside the period
+python,Python,CPython,3.4,3.4.8,2018-02-05 00:27:10+00:00,second,,python.org,outside the period
+python,Python,CPython,3.6,3.6.5,2018-03-28 19:30:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.7,2.7.15,2018-05-01 03:35:28+00:00,second,,python.org,outside the period
+python,Python,CPython,3.6,3.6.6,2018-06-27 21:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.7,3.7.0,2018-06-27 22:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.4,3.4.9,2018-08-02 13:29:41+00:00,second,,python.org,outside the period
+python,Python,CPython,3.5,3.5.6,2018-08-02 13:29:46+00:00,second,,python.org,outside the period
+python,Python,CPython,3.6,3.6.7,2018-10-20 12:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.7,3.7.1,2018-10-20 12:00:01+00:00,second,,python.org,outside the period
+python,Python,CPython,3.6,3.6.8,2018-12-24 10:25:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.7,3.7.2,2018-12-24 10:30:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.7,2.7.16,2019-03-04 03:14:07+00:00,second,,python.org,outside the period
+python,Python,CPython,3.5,3.5.7,2019-03-18 20:16:34+00:00,second,,python.org,outside the period
+python,Python,CPython,3.4,3.4.10,2019-03-18 20:16:38+00:00,second,,python.org,outside the period
+python,Python,CPython,3.7,3.7.3,2019-03-25 19:30:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.6,3.6.9,2019-07-02 21:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.7,3.7.4,2019-07-08 22:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.8,3.8.0,2019-10-14 12:33:40+00:00,second,,python.org,outside the period
+python,Python,CPython,3.7,3.7.5,2019-10-15 18:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.7,2.7.17,2019-10-19 22:31:35+00:00,second,,python.org,outside the period
+python,Python,CPython,3.5,3.5.8,2019-10-29 05:15:13+00:00,second,,python.org,outside the period
+python,Python,CPython,3.5,3.5.9,2019-11-02 00:30:51+00:00,second,,python.org,outside the period
+python,Python,CPython,3.6,3.6.10,2019-12-18 20:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.7,3.7.6,2019-12-18 22:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.8,3.8.1,2019-12-18 22:42:04+00:00,second,,python.org,outside the period
+python,Python,CPython,3.8,3.8.2,2020-02-24 20:23:59+00:00,second,,python.org,outside the period
+python,Python,CPython,3.7,3.7.7,2020-03-10 12:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,2.7,2.7.18,2020-04-20 14:18:29+00:00,second,,python.org,outside the period
+python,Python,CPython,3.8,3.8.3,2020-05-13 21:47:47+00:00,second,,python.org,outside the period
+python,Python,CPython,3.6,3.6.11,2020-06-27 12:45:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.7,3.7.8,2020-06-27 12:55:01+00:00,second,,python.org,outside the period
+python,Python,CPython,3.8,3.8.4,2020-07-13 13:32:31+00:00,second,,python.org,outside the period
+python,Python,CPython,3.8,3.8.5,2020-07-20 16:57:40+00:00,second,,python.org,outside the period
+python,Python,CPython,3.6,3.6.12,2020-08-17 21:30:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.7,3.7.9,2020-08-17 22:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.5,3.5.10,2020-09-05 08:43:10+00:00,second,,python.org,outside the period
+python,Python,CPython,3.8,3.8.6,2020-09-24 10:33:34+00:00,second,,python.org,outside the period
+python,Python,CPython,3.9,3.9.0,2020-10-05 17:56:01+00:00,second,,python.org,outside the period
+python,Python,CPython,3.9,3.9.1,2020-12-07 23:57:18+00:00,second,,python.org,outside the period
+python,Python,CPython,3.8,3.8.7,2020-12-21 18:20:49+00:00,second,,python.org,outside the period
+python,Python,CPython,3.7,3.7.10,2021-02-15 23:45:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.6,3.6.13,2021-02-15 23:55:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.8,3.8.8,2021-02-19 12:47:16+00:00,second,,python.org,outside the period
+python,Python,CPython,3.9,3.9.2,2021-02-19 12:50:40+00:00,second,,python.org,outside the period
+python,Python,CPython,3.8,3.8.9,2021-04-02 17:25:41+00:00,second,,python.org,outside the period
+python,Python,CPython,3.9,3.9.3,2021-04-02 17:32:13+00:00,second,,python.org,outside the period
+python,Python,CPython,3.9,3.9.4,2021-04-04 13:22:44+00:00,second,,python.org,outside the period
+python,Python,CPython,3.8,3.8.10,2021-05-03 12:53:48+00:00,second,,python.org,outside the period
+python,Python,CPython,3.9,3.9.5,2021-05-03 13:39:48+00:00,second,,python.org,outside the period
+python,Python,CPython,3.6,3.6.14,2021-06-28 18:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.7,3.7.11,2021-06-28 18:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.8,3.8.11,2021-06-28 19:04:53+00:00,second,,python.org,outside the period
+python,Python,CPython,3.9,3.9.6,2021-06-28 19:14:11+00:00,second,,python.org,outside the period
+python,Python,CPython,3.8,3.8.12,2021-08-30 17:12:49+00:00,second,,python.org,outside the period
+python,Python,CPython,3.9,3.9.7,2021-08-30 21:12:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.6,3.6.15,2021-09-04 22:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.7,3.7.12,2021-09-04 22:01:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.10,3.10.0,2021-10-04 18:36:01+00:00,second,,python.org,outside the period
+python,Python,CPython,3.9,3.9.8,2021-11-05 21:22:58+00:00,second,,python.org,outside the period
+python,Python,CPython,3.9,3.9.9,2021-11-15 21:41:58+00:00,second,,python.org,outside the period
+python,Python,CPython,3.10,3.10.1,2021-12-06 18:47:27+00:00,second,,python.org,outside the period
+python,Python,CPython,3.10,3.10.2,2022-01-14 19:17:45+00:00,second,,python.org,outside the period
+python,Python,CPython,3.9,3.9.10,2022-01-14 21:58:12+00:00,second,,python.org,outside the period
+python,Python,CPython,3.7,3.7.13,2022-03-16 12:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.8,3.8.13,2022-03-16 13:04:43+00:00,second,,python.org,outside the period
+python,Python,CPython,3.9,3.9.11,2022-03-16 14:04:11+00:00,second,,python.org,outside the period
+python,Python,CPython,3.10,3.10.3,2022-03-16 14:28:05+00:00,second,,python.org,outside the period
+python,Python,CPython,3.9,3.9.12,2022-03-23 23:32:04+00:00,second,,python.org,outside the period
+python,Python,CPython,3.10,3.10.4,2022-03-24 10:29:52+00:00,second,,python.org,outside the period
+python,Python,CPython,3.9,3.9.13,2022-05-17 14:32:13+00:00,second,,python.org,outside the period
+python,Python,CPython,3.10,3.10.5,2022-06-06 17:12:22+00:00,second,,python.org,outside the period
+python,Python,CPython,3.10,3.10.6,2022-08-02 10:02:05+00:00,second,,python.org,outside the period
+python,Python,CPython,3.10,3.10.7,2022-09-06 09:14:59+00:00,second,,python.org,outside the period
+python,Python,CPython,3.9,3.9.14,2022-09-06 21:34:10+00:00,second,,python.org,outside the period
+python,Python,CPython,3.8,3.8.14,2022-09-06 21:43:49+00:00,second,,python.org,outside the period
+python,Python,CPython,3.7,3.7.14,2022-09-06 22:13:59+00:00,second,,python.org,outside the period
+python,Python,CPython,3.7,3.7.15,2022-10-11 08:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.10,3.10.8,2022-10-11 17:26:03+00:00,second,,python.org,outside the period
+python,Python,CPython,3.8,3.8.15,2022-10-11 18:10:23+00:00,second,,python.org,outside the period
+python,Python,CPython,3.9,3.9.15,2022-10-11 18:46:32+00:00,second,,python.org,outside the period
+python,Python,CPython,3.11,3.11.0,2022-10-24 19:19:12+00:00,second,,python.org,outside the period
+python,Python,CPython,3.7,3.7.16,2022-12-06 19:00:18+00:00,second,,python.org,outside the period
+python,Python,CPython,3.8,3.8.16,2022-12-06 19:30:16+00:00,second,,python.org,outside the period
+python,Python,CPython,3.9,3.9.16,2022-12-06 20:03:20+00:00,second,,python.org,outside the period
+python,Python,CPython,3.10,3.10.9,2022-12-06 20:30:39+00:00,second,,python.org,outside the period
+python,Python,CPython,3.11,3.11.1,2022-12-06 21:04:21+00:00,second,,python.org,outside the period
+python,Python,CPython,3.11,3.11.2,2023-02-08 09:54:47+00:00,second,,python.org,outside the period
+python,Python,CPython,3.10,3.10.10,2023-02-08 09:59:01+00:00,second,,python.org,outside the period
+python,Python,CPython,3.11,3.11.3,2023-04-05 11:15:13+00:00,second,,python.org,outside the period
+python,Python,CPython,3.10,3.10.11,2023-04-05 11:19:21+00:00,second,,python.org,outside the period
+python,Python,CPython,3.9,3.9.17,2023-06-06 12:57:04+00:00,second,,python.org,outside the period
+python,Python,CPython,3.8,3.8.17,2023-06-06 13:23:53+00:00,second,,python.org,outside the period
+python,Python,CPython,3.7,3.7.17,2023-06-06 15:00:00+00:00,second,,python.org,outside the period
+python,Python,CPython,3.11,3.11.4,2023-06-06 22:20:35+00:00,second,,python.org,outside the period
+python,Python,CPython,3.10,3.10.12,2023-06-06 22:46:42+00:00,second,,python.org,outside the period
+python,Python,CPython,3.8,3.8.18,2023-08-24 18:24:03+00:00,second,,python.org,outside the period
+python,Python,CPython,3.9,3.9.18,2023-08-24 19:24:03+00:00,second,,python.org,outside the period
+python,Python,CPython,3.10,3.10.13,2023-08-24 20:21:16+00:00,second,,python.org,outside the period
+python,Python,CPython,3.11,3.11.5,2023-08-24 20:37:01+00:00,second,,python.org,outside the period
+python,Python,CPython,3.11,3.11.6,2023-10-02 11:20:51+00:00,second,,python.org,outside the period
+python,Python,CPython,3.12,3.12.0,2023-10-02 12:50:09+00:00,second,,python.org,outside the period
+python,Python,CPython,3.11,3.11.7,2023-12-04 21:46:07+00:00,second,,python.org,outside the period
+python,Python,CPython,3.12,3.12.1,2023-12-08 00:30:24+00:00,second,,python.org,outside the period
+python,Python,CPython,3.12,3.12.2,2024-02-06 21:40:35+00:00,second,,python.org,included
+python,Python,CPython,3.11,3.11.8,2024-02-06 23:36:24+00:00,second,,python.org,included
+python,Python,CPython,3.8,3.8.19,2024-03-19 16:39:29+00:00,second,,python.org,included
+python,Python,CPython,3.9,3.9.19,2024-03-19 16:51:15+00:00,second,,python.org,included
+python,Python,CPython,3.10,3.10.14,2024-03-19 22:44:19+00:00,second,,python.org,included
+python,Python,CPython,3.11,3.11.9,2024-04-02 13:36:13+00:00,second,,python.org,included
+python,Python,CPython,3.12,3.12.3,2024-04-09 15:21:48+00:00,second,,python.org,included
+python,Python,CPython,3.12,3.12.4,2024-06-06 22:21:29+00:00,second,,python.org,included
+python,Python,CPython,3.12,3.12.5,2024-08-06 21:02:39+00:00,second,,python.org,included
+python,Python,CPython,3.8,3.8.20,2024-09-06 19:37:28+00:00,second,,python.org,included
+python,Python,CPython,3.9,3.9.20,2024-09-06 20:05:36+00:00,second,,python.org,included
+python,Python,CPython,3.12,3.12.6,2024-09-06 22:01:45+00:00,second,,python.org,included
+python,Python,CPython,3.10,3.10.15,2024-09-07 00:44:48+00:00,second,,python.org,included
+python,Python,CPython,3.11,3.11.10,2024-09-07 01:32:54+00:00,second,,python.org,included
+python,Python,CPython,3.12,3.12.7,2024-10-01 04:50:32+00:00,second,,python.org,included
+python,Python,CPython,3.13,3.13.0,2024-10-07 15:18:24+00:00,second,,python.org,first release of a branch
+python,Python,CPython,3.9,3.9.21,2024-12-03 18:06:58+00:00,second,,python.org,included
+python,Python,CPython,3.10,3.10.16,2024-12-03 18:12:06+00:00,second,,python.org,included
+python,Python,CPython,3.11,3.11.11,2024-12-03 18:23:23+00:00,second,,python.org,included
+python,Python,CPython,3.13,3.13.1,2024-12-03 19:11:52+00:00,second,,python.org,included
+python,Python,CPython,3.12,3.12.8,2024-12-03 20:17:39+00:00,second,,python.org,included
+python,Python,CPython,3.12,3.12.9,2025-02-04 18:46:07+00:00,second,,python.org,included
+python,Python,CPython,3.13,3.13.2,2025-02-04 18:49:48+00:00,second,,python.org,included
+python,Python,CPython,3.10,3.10.17,2025-04-08 13:26:34+00:00,second,,python.org,included
+python,Python,CPython,3.12,3.12.10,2025-04-08 14:08:52+00:00,second,,python.org,included
+python,Python,CPython,3.13,3.13.3,2025-04-08 14:15:28+00:00,second,,python.org,included
+python,Python,CPython,3.11,3.11.12,2025-04-08 15:05:29+00:00,second,,python.org,included
+python,Python,CPython,3.9,3.9.22,2025-04-08 16:15:57+00:00,second,,python.org,included
+python,Python,CPython,3.12,3.12.11,2025-06-03 18:18:29+00:00,second,,python.org,included
+python,Python,CPython,3.13,3.13.4,2025-06-03 18:31:37+00:00,second,,python.org,included
+python,Python,CPython,3.10,3.10.18,2025-06-03 19:00:54+00:00,second,,python.org,included
+python,Python,CPython,3.9,3.9.23,2025-06-03 19:16:58+00:00,second,,python.org,included
+python,Python,CPython,3.11,3.11.13,2025-06-03 19:30:22+00:00,second,,python.org,included
+python,Python,CPython,3.13,3.13.5,2025-06-11 21:15:55+00:00,second,,python.org,included
+python,Python,CPython,3.13,3.13.6,2025-08-06 21:00:57+00:00,second,,python.org,included
+python,Python,CPython,3.13,3.13.7,2025-08-14 18:06:18+00:00,second,,python.org,included
+python,Python,CPython,3.13,3.13.8,2025-10-07 12:11:14+00:00,second,,python.org,included
+python,Python,CPython,3.14,3.14.0,2025-10-07 14:13:54+00:00,second,,python.org,first release of a branch
+python,Python,CPython,3.12,3.12.12,2025-10-09 11:11:14+00:00,second,,python.org,included
+python,Python,CPython,3.9,3.9.24,2025-10-09 12:36:24+00:00,second,,python.org,included
+python,Python,CPython,3.10,3.10.19,2025-10-09 16:05:34+00:00,second,,python.org,included
+python,Python,CPython,3.11,3.11.14,2025-10-09 17:08:22+00:00,second,,python.org,included
+python,Python,CPython,3.13,3.13.9,2025-10-14 13:58:56+00:00,second,,python.org,included
+python,Python,CPython,3.9,3.9.25,2025-10-31 19:03:29+00:00,second,,python.org,included
+python,Python,CPython,3.13,3.13.10,2025-12-02 15:35:27+00:00,second,,python.org,included
+python,Python,CPython,3.14,3.14.1,2025-12-02 16:28:32+00:00,second,,python.org,included
+python,Python,CPython,3.13,3.13.11,2025-12-05 19:24:49+00:00,second,,python.org,included
+python,Python,CPython,3.14,3.14.2,2025-12-05 19:54:40+00:00,second,,python.org,included
+python,Python,CPython,3.14,3.14.3,2026-02-03 18:27:43+00:00,second,,python.org,included
+python,Python,CPython,3.13,3.13.12,2026-02-03 21:17:10+00:00,second,,python.org,included
+python,Python,CPython,3.11,3.11.15,2026-03-03 01:05:56+00:00,second,,python.org,included
+python,Python,CPython,3.10,3.10.20,2026-03-03 01:10:39+00:00,second,,python.org,included
+python,Python,CPython,3.12,3.12.13,2026-03-03 13:01:42+00:00,second,,python.org,included
+python,Python,CPython,3.14,3.14.4,2026-04-07 17:34:41+00:00,second,,python.org,included
+python,Python,CPython,3.13,3.13.13,2026-04-07 18:20:00+00:00,second,,python.org,included
+python,Python,CPython,3.14,3.14.5,2026-05-10 12:24:58+00:00,second,,python.org,included
+python,Python,CPython,3.14,3.14.6,2026-06-10 13:13:18+00:00,second,,python.org,included
+python,Python,CPython,3.13,3.13.14,2026-06-10 16:00:00+00:00,second,,python.org,included
+python,Python,CPython,3.14,3.14.7,2026-08-05 12:40:32+00:00,second,,python.org,included
+python,Python,CPython,3.13,3.13.15,2026-08-05 13:19:06+00:00,second,,python.org,included
+python,Python,CPython,3.12,3.12.14,2026-08-12 15:23:33+00:00,second,,python.org,included
+python,Python,CPython,3.10,3.10.21,2026-08-12 23:37:50+00:00,second,,python.org,included
+python,Python,CPython,3.11,3.11.16,2026-08-12 23:38:19+00:00,second,,python.org,included
+python,Python,CPython,3.13,3.13.16,2026-09-30 21:05:15+00:00,second,,python.org,included
+python,Python,CPython,3.14,3.14.8,2026-09-30 21:32:03+00:00,second,,python.org,included
+python,Python,CPython,3.12,3.12.15,2026-09-30 22:23:24+00:00,second,,python.org,included
+python,Python,CPython,3.10,3.10.22,2026-10-01 01:19:11+00:00,second,,python.org,included
+python,Python,CPython,3.11,3.11.17,2026-10-01 01:19:41+00:00,second,,python.org,included
+python,Python,CPython,3.15,3.15.0,2026-10-09 13:54:59+00:00,second,,python.org,first release of a branch
+python,Python,CPython,3.15,3.15.1,2026-10-21 09:59:50+00:00,second,,python.org,included
+python,Python,CPython,3.14,3.14.9,2026-10-21 13:08:09+00:00,second,,python.org,included
+python,Python,CPython,3.13,3.13.17,2026-10-21 14:22:30+00:00,second,,python.org,included
+python,Python,CPython,3.15,3.15.2,2026-10-25 04:15:38+00:00,second,,python.org,included
+python,Python,CPython,3.14,3.14.10,2026-10-25 04:15:45+00:00,second,,python.org,included
+python,Python,CPython,3.12,3.12.16,2026-10-25 18:35:25+00:00,second,,python.org,included
+python,Python,CPython,3.13,3.13.18,2026-10-25 19:09:44+00:00,second,,python.org,included
+python,Python,CPython,3.11,3.11.18,2026-10-25 21:02:29+00:00,second,,python.org,included
+python,Python,CPython,3.15,3.15.3,2026-12-08 15:34:24+00:00,second,,python.org,outside the period
+python,Python,CPython,3.14,3.14.11,2026-12-08 15:41:14+00:00,second,,python.org,outside the period

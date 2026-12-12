@@ -207,8 +207,9 @@ def fetch_blobs(repo_dir: Path, oids: list[str], batch_size: int = 500) -> None:
     """
     oids = sorted(set(oids) - {EMPTY_OID})
     for start in range(0, len(oids), batch_size):
-        _git(repo_dir, "-c", "fetch.negotiationAlgorithm=noop", "fetch", "-q", "--no-tags",
-             "--no-write-fetch-head", "--filter=blob:none", "origin", *oids[start:start + batch_size])
+        _git(repo_dir, "-c", "fetch.negotiationAlgorithm=noop", "-c", "maintenance.auto=false",
+             "-c", "gc.auto=0", "fetch", "-q", "--no-tags", "--no-write-fetch-head",
+             "--filter=blob:none", "origin", *oids[start:start + batch_size])
 
 
 def read_blobs(repo_dir: Path, oids: list[str]) -> dict[str, str]:
@@ -295,12 +296,16 @@ def read_version(text: str | None, path: str = "") -> tuple[str, PlatformImage |
 
 def observation_gaps(repo_dir: Path, since: str, until: str, commit: str = "HEAD",
                      min_hours: float = 24) -> pd.DataFrame:
-    """Periods longer than ``min_hours`` without any commit in the whole repository.
+    """Periods longer than ``min_hours`` in which no tag file of **any** repository was updated.
+
+    Counting all commits is not enough: in July and August 2025 the bot kept committing other files, but did
+    not update a single tag file for 33 days. Most short gaps are quiet weekends without new images.
 
     A change that happened during a gap is recorded at ``gap_end``, when the bot runs again.
-    This is an indicator only: a commit shows that the bot was running, not that it checked every tag.
+    This is an indicator only: an update shows that the bot was running, not that it checked every tag.
     """
-    out = _git(repo_dir, "log", f"--since={since}", f"--until={until}", "--format=%cI", commit)
+    out = _git(repo_dir, "log", f"--since={since}", f"--until={until}", "--format=%cI", commit,
+               "--", ":(glob)repos/*/remote/*.md")
     times = pd.to_datetime([since, *out.split(), until], utc=True, format="ISO8601").sort_values()
     gaps = pd.DataFrame({"gap_start": times[:-1], "gap_end": times[1:]})
     gaps["hours"] = (gaps["gap_end"] - gaps["gap_start"]).dt.total_seconds() / 3600

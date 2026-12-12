@@ -4,6 +4,8 @@ Usage (from the repository root):
 
     python scripts/fetch_data.py releases     # upstream release dates and support dates
     python scripts/fetch_data.py history      # image history from docker-library/repo-info (after releases)
+    python scripts/fetch_data.py dockerhub    # current state of retired tags on Docker Hub (after history)
+    python scripts/fetch_data.py tables       # analysis tables for H1-H4 (after the other steps, no network)
 
 The first run of ``history`` clones repo-info (about 400 MB) and downloads about 20,000 file versions.
 
@@ -23,7 +25,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from image_tools import download, releases, repo_info, study  # noqa: E402
+from image_tools import dockerhub, download, prepare, releases, repo_info, study  # noqa: E402
 
 RAW = ROOT / "data" / "raw"
 PROCESSED = ROOT / "data" / "processed"
@@ -77,7 +79,9 @@ def fetch_history() -> None:
                      "size_bytes", "layers_pushed_at", "commit"]]
     tags = pd.concat(tag_tables, ignore_index=True)
     tags = tags[[*tag_columns, *tags.columns.difference(tag_columns, sort=False)]]
-    gaps = repo_info.observation_gaps(repo_dir, *limits)
+    gaps = repo_info.observation_gaps(repo_dir, *limits, min_hours=study.GAP_HOURS)
+    exact_hours = (gaps["gap_end"] - gaps["gap_start"]).dt.total_seconds() / 3600  # "hours" is rounded
+    gaps["outage"] = exact_hours > study.OUTAGE_HOURS
 
     PROCESSED.mkdir(parents=True, exist_ok=True)
     manifest = []
@@ -90,10 +94,48 @@ def fetch_history() -> None:
                          "sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
     pd.DataFrame(manifest).to_csv(PROCESSED / "manifest_history.csv", index=False)
     print(f"total: {len(tags)} tags, {tags['observations'].sum()} observations, {len(events)} events, "
-          f"{len(gaps)} gaps of more than 24 hours")
+          f"{len(gaps)} gaps of more than {study.GAP_HOURS} hours, {gaps['outage'].sum()} outage")
 
 
-STEPS = {"releases": fetch_releases, "history": fetch_history}
+def fetch_dockerhub() -> None:
+    """Current image of every studied exact-version tag that repo-info no longer lists."""
+    tags = repo_info.load_history_table(PROCESSED / "image_tags.csv")
+    retired = tags[tags["kind"].eq("exact") & tags["last_status"].eq("removed")]
+    table, manifest = dockerhub.fetch_tags(download.make_session(), retired, RAW / "dockerhub")
+    table.to_csv(PROCESSED / "dockerhub_tags.csv", index=False)
+    download.write_manifest(manifest, PROCESSED / "manifest_dockerhub.csv", ROOT)
+    print(f"{len(table)} retired tags:", table["result"].value_counts().to_dict())
+
+
+def build_tables() -> None:
+    """Apply the inclusion rules and build one table per hypothesis. Uses only ``data/processed/``."""
+    release_table = releases.load_releases(PROCESSED / "upstream_releases.csv")
+    support = releases.load_support(PROCESSED / "runtime_support.csv")
+    events = repo_info.load_history_table(PROCESSED / "image_events.csv")
+    hub = dockerhub.load_tags(PROCESSED / "dockerhub_tags.csv")
+    gaps = pd.read_csv(PROCESSED / "observation_gaps.csv", parse_dates=["gap_start", "gap_end"])
+
+    selected = prepare.select_releases(release_table, events)
+    tables = {
+        "selected_releases": selected,
+        "h1_h2_availability": prepare.availability(selected, events, support, gaps),
+        "h3_rebuild_rates": prepare.rebuild_rates(selected, events, release_table, gaps),
+        "h4_staleness": prepare.staleness(selected, events, release_table, hub, gaps),
+    }
+    for name, table in tables.items():
+        table.to_csv(PROCESSED / f"{name}.csv", index=False)
+
+    pd.set_option("display.width", 200, "display.max_columns", 20)
+    print(pd.crosstab(selected["selection"], selected["repository"]), "\n")
+    by_variant = ["repository", "variant"]
+    print(tables["h1_h2_availability"].groupby([*by_variant, "status"]).size().unstack(fill_value=0), "\n")
+    print(tables["h3_rebuild_rates"].groupby(by_variant)["status"].value_counts().unstack(fill_value=0), "\n")
+    print(tables["h4_staleness"].groupby(["status", *by_variant]).size().unstack([1, 2], fill_value=0))
+    print("\nsame image pushed again after its last known change:", tables["h4_staleness"]["hub_pushed_later"].sum())
+
+
+STEPS = {"releases": fetch_releases, "history": fetch_history, "dockerhub": fetch_dockerhub,
+         "tables": build_tables}
 
 
 def main() -> None:

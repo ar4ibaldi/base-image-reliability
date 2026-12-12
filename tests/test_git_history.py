@@ -45,6 +45,8 @@ def clone(tmp_path_factory):
     commit("2024-03-01T00:00:00Z", old=_tag_file("b"), new=_tag_file("c"))
     commit("2024-04-01T00:00:00Z", new=None)
     commit("2024-05-01T00:00:00Z", new=_tag_file("c"))
+    (origin / "other.txt").write_text("not a tag file")
+    commit("2024-06-15T00:00:00Z")
     commit("2025-06-01T00:00:00Z", old=_tag_file("d"), late=_tag_file("e"))   # after the cutoff
 
     target = tmp_path_factory.mktemp("clone") / "repo"
@@ -107,3 +109,9 @@ def test_gap_just_over_the_limit_is_not_lost_by_rounding(clone):
     hours = 59 * 24 + 23 + 58 / 60          # the gap is 60 days: two minutes more than this limit
     gaps = repo_info.observation_gaps(clone, SINCE, UNTIL, min_hours=hours)
     assert pd.Timestamp("2024-03-01", tz="UTC") in gaps["gap_end"].tolist()
+
+
+def test_commits_that_update_no_tag_file_do_not_end_a_gap(clone):
+    # "other" commits only a file outside the tag files in June 2024
+    gaps = repo_info.observation_gaps(clone, SINCE, UNTIL, min_hours=24 * 200)
+    assert gaps["gap_start"].dt.strftime("%Y-%m-%d").tolist() == ["2024-05-01"]
