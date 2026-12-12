@@ -1,0 +1,4 @@
+file,rows,source,source_commit,created_at,sha256
+image_events.csv,4852,https://github.com/docker-library/repo-info.git,f1d6822445735df9b9a94551d6afd9131c47c6b6,2026-12-12T13:16:26+00:00,806ac4d3dae1f6f97e65827e31f2bbeab5428cf4fd3726760f6160fa4cc094ad
+image_tags.csv,592,https://github.com/docker-library/repo-info.git,f1d6822445735df9b9a94551d6afd9131c47c6b6,2026-12-12T13:16:26+00:00,592664acd75bd2f25a295bfd81e9f987bfefcfa1f3b398ef159dcb12ec736dd4
+observation_gaps.csv,18,https://github.com/docker-library/repo-info.git,f1d6822445735df9b9a94551d6afd9131c47c6b6,2026-12-12T13:16:26+00:00,58f5fb4282b5aab34d8a9cdf31df5669ce6dba9d8d2a639751327fdb081e8e10

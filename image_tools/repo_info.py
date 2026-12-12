@@ -49,8 +49,9 @@ _LAYER_PUSHED_RE = re.compile(r"Last Modified: (?P<date>[A-Z][a-z]{2}, \d{2} [A-
 _VERSION_RE = re.compile(
     r"^(?:ENV (?:PYTHON|PHP|JAVA)_VERSION=(?P<env>\S+)|ARG version=(?P<arg>\S+))\s*$", re.MULTILINE)
 
-# Text of a tag file when the tag is planned but has no image yet
-NOT_PUBLISHED = "**does not exist**"
+# A tag without any image yet: either the tag does not exist, or it was just created and is still an
+# empty list ("Platforms: 0") to which no platform has been added
+_NOT_PUBLISHED_RE = re.compile(r"^(?:\*\*does not exist\*\*|-\s+Platforms: 0\s*$)", re.MULTILINE)
 
 
 class ParseError(ValueError):
@@ -92,7 +93,7 @@ def parse_tag_file(text: str, platform: str = PLATFORM) -> PlatformImage | None:
     not published yet, or it is published only for other platforms. Raises :class:`ParseError` if the file
     cannot be understood.
     """
-    if NOT_PUBLISHED in text:
+    if _NOT_PUBLISHED_RE.search(text):
         return None
     if not _SECTION_RE.search(text):
         raise ParseError("no platform sections found")
@@ -118,6 +119,14 @@ def parse_tag_file(text: str, platform: str = PLATFORM) -> PlatformImage | None:
 # --------------------------------------------------------------------------------------------
 # Git history
 # --------------------------------------------------------------------------------------------
+
+def clone(url: str, repo_dir: Path, commit: str) -> None:
+    """Clone repo-info without file contents, unless it is already there, and check that ``commit`` exists."""
+    if not repo_dir.exists():
+        repo_dir.parent.mkdir(parents=True, exist_ok=True)
+        _git(repo_dir.parent, "clone", "-q", "--filter=blob:none", "--no-checkout", url, repo_dir.name)
+    _git(repo_dir, "rev-parse", "--verify", f"{commit}^{{commit}}")
+
 
 def _git(repo_dir: Path, *args: str) -> str:
     """Run a git command in ``repo_dir`` and return its standard output."""
@@ -232,20 +241,29 @@ def tag_history(repo_dir: Path, repository: str, tags: list[str], since: str, un
 
     * ``image``: an amd64 image with its runtime version
     * ``no_version``: an amd64 image, but its runtime version was not found
-    * ``not_published``: the tag is planned, but has no image yet
+    * ``not_published``: the tag is planned or just created, but has no image for any platform yet
     * ``no_amd64``: there are images only for other platforms
     * ``removed``: the file was deleted, so the tag is no longer in the image definitions
 
     ``layers_pushed_at`` (registry time of the newest layer) is supplementary information only, because a
     layer can be shared with an older image.
     """
-    changes = file_changes(repo_dir, [tag_path(repository, tag) for tag in tags], since, until, commit)
-    fetch_blobs(repo_dir, changes["oid"].tolist())
-    blobs = read_blobs(repo_dir, changes["oid"].tolist())
+    # Reading the whole folder and then selecting is much faster than giving git hundreds of paths.
+    changes = file_changes(repo_dir, [f"repos/{repository}/remote/"], since, until, commit)
+    changes = changes[changes["path"].isin([tag_path(repository, tag) for tag in tags])]
+
+    # Download and parse in batches: all versions together would need more than 1 GB of memory.
+    paths = changes.drop_duplicates("oid").set_index("oid")["path"].drop(EMPTY_OID, errors="ignore")
+    versions = {EMPTY_OID: ("removed", None)}
+    for start in range(0, len(paths), 500):
+        batch = paths.index[start:start + 500].tolist()
+        fetch_blobs(repo_dir, batch)
+        for oid, text in read_blobs(repo_dir, batch).items():
+            versions[oid] = read_version(text, paths[oid])
 
     rows = []
     for change in changes.itertuples(index=False):
-        status, image = read_version(blobs.get(change.oid), change.path)
+        status, image = versions[change.oid]
         rows.append({
             "repository": repository,
             "tag": change.path.rsplit("/", 1)[1][:-3],
@@ -271,8 +289,23 @@ def read_version(text: str | None, path: str = "") -> tuple[str, PlatformImage |
     except ParseError as error:
         raise ParseError(f"{path}: {error}") from error
     if image is None:
-        return ("not_published" if NOT_PUBLISHED in text else "no_amd64"), None
+        return ("not_published" if _NOT_PUBLISHED_RE.search(text) else "no_amd64"), None
     return ("image" if image.runtime_version else "no_version"), image
+
+
+def observation_gaps(repo_dir: Path, since: str, until: str, commit: str = "HEAD",
+                     min_hours: float = 24) -> pd.DataFrame:
+    """Periods longer than ``min_hours`` without any commit in the whole repository.
+
+    A change that happened during a gap is recorded at ``gap_end``, when the bot runs again.
+    This is an indicator only: a commit shows that the bot was running, not that it checked every tag.
+    """
+    out = _git(repo_dir, "log", f"--since={since}", f"--until={until}", "--format=%cI", commit)
+    times = pd.to_datetime([since, *out.split(), until], utc=True, format="ISO8601").sort_values()
+    gaps = pd.DataFrame({"gap_start": times[:-1], "gap_end": times[1:]})
+    gaps["hours"] = (gaps["gap_end"] - gaps["gap_start"]).dt.total_seconds() / 3600
+    # Round only after filtering: a gap of 24 hours and 2 minutes must not become 24.0 and disappear.
+    return gaps[gaps["hours"] > min_hours].round({"hours": 2}).reset_index(drop=True)
 
 
 # --------------------------------------------------------------------------------------------
@@ -287,7 +320,8 @@ def image_events(history: pd.DataFrame) -> pd.DataFrame:
 
     The new column ``event`` is one of:
 
-    * ``baseline``: the image that already existed at the start of the observation period
+    * ``baseline``: the image that already existed at the start of the observation period. Its time is the
+      start of the period, not the time of its last change
     * ``first_image``: the first image observed for the tag
     * ``rebuild``: a different image with the same runtime version
     * ``runtime_update``: a different image with another runtime version (floating tags)
@@ -320,3 +354,33 @@ def image_events(history: pd.DataFrame) -> pd.DataFrame:
     event[has_image & same_digest & ~had_image] = "returned"
     event[~has_image & had_image] = "unavailable"
     return history.assign(event=event)[event.notna()].reset_index(drop=True)
+
+
+def summarise_tags(history: pd.DataFrame, events: pd.DataFrame) -> pd.DataFrame:
+    """One row per tag: how many observations it has, and how many of them were real image events.
+
+    This shows why commits must not be counted as rebuilds. An exact-version tag and its floating tag
+    point to the same image, so adding up both kinds of tags counts every rebuild twice.
+    """
+    key = ["repository", "tag"]
+    summary = history.groupby(key).agg(
+        observations=("status", "size"),
+        images=("digest", "nunique"),
+        first_observed_at=("observed_at", "min"),
+        last_observed_at=("observed_at", "max"),
+        last_status=("status", "last"),
+        no_version=("status", lambda status: status.eq("no_version").sum()),
+    )
+    rebuilds = events[events["event"] == "rebuild"].groupby(key).size()
+    summary["rebuilds"] = rebuilds.reindex(summary.index, fill_value=0)
+    return summary.reset_index()
+
+
+def load_history_table(path: Path) -> pd.DataFrame:
+    """Read ``image_events.csv`` or ``image_tags.csv``. Tags, branches and versions are read as text: as
+    numbers, the tag ``3.10`` would become ``3.1``."""
+    text = dict.fromkeys(["tag", "branch", "runtime_version", "version"], str)
+    table = pd.read_csv(path, dtype=text)
+    for column in table.columns[table.columns.str.endswith("_at")]:
+        table[column] = pd.to_datetime(table[column], utc=True, format="ISO8601")
+    return table

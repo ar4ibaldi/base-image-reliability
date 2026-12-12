@@ -67,12 +67,26 @@ def test_corretto_skips_drafts_and_prereleases():
     assert table.loc[0, "branch"] == "21"
 
 
-def test_image_version_key_strips_corretto_package_revision():
-    assert releases.image_version_key("amazoncorretto", "21.0.13.1.2-1") == "21.0.13.1.2"
-    assert releases.image_version_key("amazoncorretto", "1.8.0_514.b01-1") == "8.514.01.1"
-    assert releases.image_version_key("eclipse-temurin", "jdk-21.0.13+9") == "jdk-21.0.13+9"
-    assert releases.image_version_key("python", "3.13.1") == "3.13.1"
-    assert releases.image_version_key("python", None) is None
+@pytest.mark.parametrize("in_image, release", [
+    ("11.0.22.7-1", "11.0.22.7.1"),       # until October 2026
+    ("21.0.13.1.2-1", "21.0.13.1.2"),     # later
+    ("1.8.0_514.b01-1", "8.514.01.1"),    # Corretto 8
+])
+def test_corretto_version_is_matched_with_the_release_table(in_image, release):
+    known = {"11.0.22.7.1", "21.0.13.1.2", "8.514.01.1"}
+    assert releases.image_version_key("amazoncorretto", in_image, known) == release
+
+
+def test_other_repositories_use_the_same_notation_as_the_release():
+    assert releases.image_version_key("eclipse-temurin", "jdk-21.0.13+9", {"jdk-21.0.13+9"}) == "jdk-21.0.13+9"
+    assert releases.image_version_key("python", "3.13.1", {"3.13.1"}) == "3.13.1"
+
+
+def test_unmatched_and_ambiguous_versions_are_not_guessed():
+    assert releases.image_version_key("python", "3.13.99", {"3.13.1"}) is None
+    assert releases.image_version_key("python", None, {"3.13.1"}) is None
+    with pytest.raises(ValueError, match="several releases"):
+        releases.image_version_key("amazoncorretto", "21.0.5.11-1", {"21.0.5.11", "21.0.5.11.1"})
 
 
 def test_endoflife_dates_and_boolean_values():

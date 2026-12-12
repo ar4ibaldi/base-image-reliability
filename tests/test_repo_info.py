@@ -147,8 +147,9 @@ def test_real_files_from_both_ends_of_the_period(name, version, digest_start):
     assert image.layers_pushed_at is not None
 
 
-def test_real_file_of_a_tag_that_is_not_published_yet():
-    assert repo_info.read_version((FIXTURES / "not_published.md").read_text()) == ("not_published", None)
+@pytest.mark.parametrize("name", ["not_published", "empty_index"])
+def test_real_files_of_tags_without_any_image_yet(name):
+    assert repo_info.read_version((FIXTURES / f"{name}.md").read_text()) == ("not_published", None)
 
 
 # --- events ---------------------------------------------------------------------------------

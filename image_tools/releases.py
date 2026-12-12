@@ -18,7 +18,7 @@ column              meaning
 ==================  ============================================================================
 
 The ``version`` key is chosen so that it equals the runtime version stored in the image
-(:func:`image_version_key` handles the one case where the image adds a suffix).
+(:func:`image_version_key` handles Corretto, where the two notations differ).
 
 The parse functions take already downloaded JSON, so they can be tested without network access.
 """
@@ -137,23 +137,31 @@ def combine_releases(tables: list[pd.DataFrame]) -> pd.DataFrame:
     return releases.sort_values(["repository", "released_at"], ignore_index=True)
 
 
-def image_version_key(repository: str, runtime_version: str | None) -> str | None:
-    """Turn the runtime version recorded in an image into the ``version`` key of the release table.
+def image_version_key(repository: str, runtime_version: str | None, known_versions: set[str]) -> str | None:
+    """Find the release in ``known_versions`` (release table, same repository) that an image contains.
 
-    Only Corretto needs a change, because its images record the RPM package version:
+    Python, PHP and Temurin images record the version exactly as it was released. Corretto images record
+    the version of the RPM package, and its notation changed during the observation period:
 
-    * Corretto 11 and newer: ``21.0.13.1.2-1`` → ``21.0.13.1.2`` (``-1`` is the package revision).
-    * Corretto 8: ``1.8.0_514.b01-1`` → ``8.514.01.1``. This is the same conversion the Corretto
-      Dockerfile itself applies; here the trailing number is part of the release tag.
+    * until October 2026 the number after the dash is part of the release: ``11.0.22.7-1`` → ``11.0.22.7.1``
+    * later it is only the package revision: ``21.0.13.1.2-1`` → ``21.0.13.1.2``
+    * Corretto 8 has its own notation: ``1.8.0_514.b01-1`` → ``8.514.01.1``
+
+    So both spellings are tried, and the release table decides. The result is ``None`` if no release
+    matches. If both match, the function stops, because choosing one would be a guess.
     """
     if runtime_version is None or pd.isna(runtime_version):
         return None
+    candidates = {runtime_version}
     if repository == "amazoncorretto":
+        candidates = {runtime_version.replace("-", "."), re.sub(r"-\d+$", "", runtime_version)}
         java8 = _CORRETTO8_RE.match(runtime_version)
         if java8:
-            return f"8.{java8['update']}.{java8['build']}.{java8['revision']}"
-        return re.sub(r"-\d+$", "", runtime_version)
-    return runtime_version
+            candidates = {f"8.{java8['update']}.{java8['build']}.{java8['revision']}"}
+    matches = candidates & known_versions
+    if len(matches) > 1:
+        raise ValueError(f"{repository} {runtime_version} matches several releases: {sorted(matches)}")
+    return matches.pop() if matches else None
 
 
 def load_releases(path: Path) -> pd.DataFrame:

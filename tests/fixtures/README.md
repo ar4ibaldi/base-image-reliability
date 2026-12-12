@@ -11,3 +11,4 @@ the end of the observation period.
 | `temurin_2024.md`, `temurin_2026.md` | `eclipse-temurin/remote/21-jre.md` | `202a697c5f40`, `019226010be7` |
 | `corretto_2024.md`, `corretto_2026.md` | `amazoncorretto/remote/21-al2023-headless.md` | `202a697c5f40`, `019226010be7` |
 | `not_published.md` | `python/remote/3.13.1-slim.md` | `356f340f7521` |
+| `empty_index.md` | `python/remote/3.10.15-alpine.md` | `745b70b859f6` |

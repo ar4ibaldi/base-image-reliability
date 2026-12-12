@@ -88,3 +88,22 @@ def test_empty_input_gives_empty_output(clone):
 def test_git_errors_show_the_message_of_git(clone):
     with pytest.raises(RuntimeError, match="does-not-exist"):
         repo_info.list_tags(clone, "python", SINCE, UNTIL, commit="does-not-exist")
+
+
+def test_gaps_include_the_start_and_the_end_of_the_period(clone):
+    gaps = repo_info.observation_gaps(clone, SINCE, UNTIL, min_hours=24 * 50)
+    assert gaps["gap_start"].dt.strftime("%Y-%m-%d").tolist() == ["2024-01-01", "2024-05-01"]
+    assert gaps["gap_end"].iloc[-1] == pd.Timestamp(UNTIL)
+
+
+def test_summary_separates_observations_from_rebuilds(clone):
+    history = repo_info.tag_history(clone, "python", ["old", "new"], SINCE, UNTIL)
+    summary = repo_info.summarise_tags(history, repo_info.image_events(history)).set_index("tag")
+    assert summary.loc["old", ["observations", "images", "rebuilds"]].tolist() == [2, 2, 1]
+    assert summary.loc["new", ["observations", "images", "rebuilds"]].tolist() == [3, 1, 0]
+
+
+def test_gap_just_over_the_limit_is_not_lost_by_rounding(clone):
+    hours = 59 * 24 + 23 + 58 / 60          # the gap is 60 days: two minutes more than this limit
+    gaps = repo_info.observation_gaps(clone, SINCE, UNTIL, min_hours=hours)
+    assert pd.Timestamp("2024-03-01", tz="UTC") in gaps["gap_end"].tolist()
