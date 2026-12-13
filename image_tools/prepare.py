@@ -240,6 +240,23 @@ def rebuild_rates(selected: pd.DataFrame, events: pd.DataFrame, releases: pd.Dat
                   "in_gap", "status"]]
 
 
+def without_os_changes(rates: pd.DataFrame, events: pd.DataFrame) -> pd.DataFrame:
+    """H3 as a check: the same table, but rebuilds that moved an image to another operating system version are
+    not counted. Only known version changes can be recognised (since the end of 2024)."""
+    key = ["repository", "variant", "version"]
+    images = events[events["kind"].eq("exact") & events["digest"].notna()].sort_values("observed_at")
+    previous = images.groupby(["repository", "tag"])["os_version"].shift()
+    changes = images[images["event"].eq("rebuild") & images["os_version"].notna() & previous.notna()
+                     & images["os_version"].ne(previous)]
+    inside = rates[[*key, "window_start", "window_end"]].merge(changes[[*key, "observed_at"]], on=key)
+    inside = inside[(inside["observed_at"] > inside["window_start"]) & (inside["observed_at"] <= inside["window_end"])]
+    moved = inside.groupby(key).size().rename("os_changes")
+    result = rates.merge(moved, on=key, how="left", validate="one_to_one")
+    result["rebuilds"] -= result.pop("os_changes").fillna(0).astype(int)
+    result["rate_30_days"] = (result["rebuilds"] / result["window_days"] * 30).where(result["rate_30_days"].notna())
+    return result
+
+
 def _last_change(events: pd.DataFrame, rows: pd.DataFrame, tag_column: str) -> pd.DataFrame:
     """Last image of a tag at or before ``reference_at``: the time of its change and its digest. The time is empty
     if this image is the baseline, because the time of its last change is unknown."""

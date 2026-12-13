@@ -225,6 +225,21 @@ def test_version_that_was_skipped_is_superseded_by_the_next_observed_one():
     assert pd.isna(times["8.3.3"])
 
 
+def test_rebuilds_that_change_the_operating_system_can_be_left_out():
+    events = _events(("debian", "8.3.1", "2024-03-01", "first_image", "8.3.1", "a"),
+                     ("debian", "8.3.1", "2024-03-10", "rebuild", "8.3.1", "b"),
+                     ("debian", "8.3.1", "2024-03-20", "rebuild", "8.3.1", "c"),
+                     ("alpine", "8.3.1", "2024-03-01", "first_image", "8.3.1", "d"),
+                     ("debian", "8.3.1", "2024-03-31", "unavailable", None, None))
+    events["os_version"] = ["bookworm", "bookworm", "trixie", "3.19", None]
+    table = _releases(v1="2024-03-01")
+    rates = prepare.rebuild_rates(_included(table), events, table, NO_GAPS)
+    result = prepare.without_os_changes(rates, events).set_index("variant")
+    assert rates.set_index("variant")["rebuilds"].to_dict() == {"debian": 2, "alpine": 0}
+    assert result["rebuilds"].to_dict() == {"debian": 1, "alpine": 0}
+    assert result.loc["debian", "rate_30_days"] == 1
+
+
 # --- H4 -------------------------------------------------------------------------------------
 
 PAIR = [
