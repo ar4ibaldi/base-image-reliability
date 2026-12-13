@@ -4,10 +4,8 @@
 
 Final project for the **Data Science** course (SoftUni, AI & Machine Learning) by Gergana Bogdanova.
 
-> **Status:** work in progress. The original hypotheses were written on 29 November 2026. A preliminary check of the
-> data sources showed limitations in the original method, so the hypotheses and the scope were revised
-> before the analysis data set was built and before any hypothesis was tested. All changes
-> are documented in [HYPOTHESES.md](HYPOTHESES.md).
+> The full report is the notebook [base_image_reliability.ipynb](base_image_reliability.ipynb). The hypotheses were written before the
+> analysis. They were revised three times, and every change is documented with its date, its reason and what was already known in [HYPOTHESES.md](HYPOTHESES.md).
 
 ## Problem
 
@@ -83,7 +81,7 @@ version, tag and date.
 An earlier version of this README stated that the git history of `docker-library/official-images`
 records every rebuild. That was wrong: an official image is also rebuilt when its parent image is
 updated, without any commit there. This is why repo-info is used instead. Its git history also needs
-care: a commit is made when *any* platform changes, so only changes of the `linux/amd64` image are
+care: a commit is also made when only another platform or only a detail such as a layer time changes, so only changes of the `linux/amd64` image are
 counted (for `python:3.13.1-slim`: 49 commits, but only 5 different `linux/amd64` images, which means 4 rebuilds). It is a record of observations, so an
 image replaced between two observations is not seen.
 
@@ -95,7 +93,31 @@ That project asked how many vulnerabilities are *disclosed*. This one asks a dif
 how quickly updates reach the images once they are available. Research on *technical lag*, how far
 deployed software is behind the newest available versions, is discussed in the notebook.
 
-## Repository structure (planned)
+## How to run
+
+The notebook needs Python 3.12 or newer. It uses only the files in this repository and downloads nothing.
+
+```bash
+git clone https://github.com/ar4ibaldi/base-image-reliability.git
+cd base-image-reliability
+python3 -m venv .venv
+source .venv/bin/activate            # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+
+pytest                               # run the tests
+jupyter lab base_image_reliability.ipynb
+```
+
+The processed tables are part of the repository. To build them again:
+
+```bash
+python scripts/fetch_data.py tables     # analysis tables from the other processed files, without network
+python scripts/fetch_data.py history    # image history; clones repo-info (about 400 MB)
+python scripts/fetch_data.py releases   # upstream releases; the result changes when new versions are released
+python scripts/fetch_data.py dockerhub  # current state of old tags; the result can change as well
+```
+
+## Repository structure
 
 ```
 base-image-reliability/
@@ -106,12 +128,12 @@ base-image-reliability/
 ├── data/processed/                # Tidy tables used by the notebook (snapshot, in git)
 ├── figures/                       # Charts saved by the notebook
 ├── tests/                         # pytest tests
-├── HYPOTHESES.md                  # Hypotheses and their documented revision
+├── HYPOTHESES.md                  # Hypotheses and their documented revisions
 ├── requirements.txt
 └── README.md
 ```
 
 ## License / integrity
 
-All data is public, and all sources will be credited in the references section of the notebook.
+All data is public, and all sources are credited in the references section of the notebook.
 The project only reads public metadata and public images.
