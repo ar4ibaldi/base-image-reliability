@@ -2,11 +2,12 @@
 
 **Fixed on 29 November 2026, before any data was collected.**
 
-> **Revised on 11 and 12 December 2026,** before any hypothesis was tested. The original text below is kept
+> **Revised on 11, 12 and 13 December 2026.** Revisions 1 and 2 were made before any hypothesis was tested. Revision 3 was made after parts of
+> the results were known, and says which. The original text below is kept
 > unchanged as a record, so it still mentions things that are no longer part of the study, such as .NET images and
 > vulnerability scans. **The hypotheses the analysis follows are in
 > [Deviations → Revision 1](#revision-1--11-and-12-december-2026),** with one rule about observation gaps changed in
-> [Revision 2](#revision-2--12-december-2026).
+> [Revision 2](#revision-2--12-december-2026), and the role of H1 and H4 changed in [Revision 3](#revision-3--13-december-2026).
 
 These hypotheses, the measures and the tests are written down before the data is seen, so the data
 cannot influence what we decide to test. If something has to change later (for example because a
@@ -336,7 +337,7 @@ coverage of the scanner's database. This is left for future work.
 - A non-significant result is not read as "no difference".
 - Random seeds are fixed. The data is observational, so associations are not interpreted as causes.
 - **The method is frozen with this revision.** Any later change is added below with its date and reason.
-  The rule for *Gaps* was changed in Revision 2.
+  The rule for *Gaps* was changed in Revision 2, and the role of H1 and H4 in Revision 3.
 
 ### Revision 2 — 12 December 2026
 
@@ -370,3 +371,31 @@ had been calculated. The total numbers of rebuilds per variant had been seen ear
 - The outage affected the common observation mechanism, not a specific variant. The amount of unseen activity can still differ between
   variants, because a variant that is rebuilt more often has more to lose. To avoid this bias, a release is excluded for all variants together in H1 and H3.
 
+### Revision 3 — 13 December 2026
+
+**Two tests cannot do their job with this data.** No hypothesis, measure or data value is changed. What changes is how the results of H1 and H4 are used.
+
+**What was already known.** This revision was made **after** looking at parts of the results, during a review of the finished tables. Known were: in
+how many releases the variants of H1 and H3 differ, and for H1 also when; the sign of all differences in H4; and the smallest p-values that the planned H1 tests can reach. The size of the differences in H3 and H4 was not known,
+and no H3 test had been calculated. The changes below only make the claims weaker. None of them can turn a result into a significant one.
+
+**H1: the planned test cannot find a difference.**
+
+- In 68 of 73 Python releases and 92 of 95 PHP releases, all variants were first observed at the **same time**, in the same run of the bot.
+- The few releases that differ fall into two calendar months for each language. The block permutation has almost nothing to exchange: the smallest p-value it can reach is 0.67 for
+  Python and 1.0 for PHP. The test could not be significant at $\alpha = 0.05$, whatever the true difference is.
+- The planned tests are still calculated and reported, but a non-significant result says **nothing** here. The answer to H1 is the mean paired difference with its
+  confidence interval, compared with the 1-day threshold, and the share of releases whose variants were first seen together.
+- Differences shorter than the interval between two runs of the bot (a few hours) cannot be seen. "First seen together" does not mean "published at the same moment".
+
+**H4: the planned test cannot fail.**
+
+- After a release is superseded, its floating tag moves to the new release, while the old tag is retired and not rebuilt. All 121 old tags had been retired by the
+  reference date. None changed after it was superseded, and the floating tag always did. So every difference $D_r$ is positive by construction, and the sign-flip p-value is the
+  smallest possible one, $1/2^{11} = 1/2048$, without telling us anything new.
+- H4 therefore becomes **descriptive**. No p-value is used as evidence. The size of the difference with its confidence interval was already named as the main result in Revision 1.
+
+**Multiple tests.** H1 Python, H1 PHP, H3 Python and H3 PHP remain. The Holm correction still counts **five** tests, as planned, so that removing H4 does not make it easier for H3 to be significant.
+
+**Delay of the observations.** Revision 1 announced layer times as supplementary information about this delay. Docker Hub also gives the push time for the last image of each retired tag, which measures the
+delay directly. The notebook reports both: the direct measurement for the images that have one, and the layer times for all first images.
