@@ -117,6 +117,14 @@ def test_matched_blocks_are_complete():
     assert blocks["alpine"].tolist() == [2, 30]
 
 
+def test_variant_without_any_row_makes_a_release_incomplete():
+    # Python has three variants. Without any Alpine row, no release is complete.
+    table = pd.DataFrame({"repository": "python", "release_month": "2024-03", "version": ["A", "A"],
+                          "variant": ["debian", "slim"], "waiting_days_30": [1, 2]})
+    blocks = prepare.matched_blocks(table, "waiting_days_30")
+    assert blocks.empty and {"debian", "slim", "alpine"} <= set(blocks.columns)
+
+
 def test_matched_blocks_need_one_repository():
     table = pd.DataFrame({"repository": ["php", "python"], "release_month": "2024-03", "version": ["A", "B"],
                           "variant": ["debian", "slim"], "waiting_days_30": [1, 2]})

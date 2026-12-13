@@ -25,8 +25,8 @@ This project uses **public metadata** to measure that maintenance behaviour:
 - how often each image tag is rebuilt, and what happens to a tag that pins an exact version after a newer version is released,
 - which runtime versions are still supported.
 
-The goal is a set of evidence-based guidelines for developers: which image variants are updated
-quickly, and what pinning a tag really means. The guidelines describe maintenance behaviour observed
+The goal is a set of evidence-based guidelines for developers: how soon after a release an image can be
+expected, how often the variants are rebuilt, and what pinning a tag really means. The guidelines describe maintenance behaviour observed
 in a given period. They are not a guarantee that any image is "safe".
 
 ## Research questions
@@ -36,7 +36,7 @@ in a given period. They are not a guarantee that any image is "safe".
 2. **Rebuild cadence:** how often are images rebuilt without a runtime change (usually to pick up
    operating system updates), and does this depend on the variant (Debian, slim, Alpine)?
 3. **Pinned vs. floating tags:** what happens to a tag that pins an exact version (for example
-   `python:3.13.1`) once a newer version is released? Does it become staler than the floating tag
+   `python:3.13.1`) once a newer version is released? How much staler does it become than the floating tag
    (`python:3.13`)?
 
 The formal hypotheses, how each is measured and which test is used are in [HYPOTHESES.md](HYPOTHESES.md).
@@ -75,7 +75,7 @@ version, tag and date.
 | php.net releases API | Release dates of PHP versions, and which releases are security releases |
 | Eclipse Adoptium API | Release dates of Temurin binaries |
 | GitHub releases of `corretto/corretto-NN` | Release dates of Amazon Corretto binaries |
-| Docker Hub API | Current state of a tag, to check whether an old tag changed after repo-info stopped listing it |
+| Docker Hub API | Current state of old tags: did they change after repo-info stopped listing them, and how long after the push did repo-info record their last image? |
 | endoflife.date API | Support and end-of-life dates of runtime branches |
 
 An earlier version of this README stated that the git history of `docker-library/official-images`
@@ -108,13 +108,14 @@ pytest                               # run the tests
 jupyter lab base_image_reliability.ipynb
 ```
 
-The processed tables are part of the repository. To build them again:
+The processed tables are part of the repository. To build them again, run the steps in this
+order. The last step alone is enough if only the analysis rules change:
 
 ```bash
-python scripts/fetch_data.py tables     # analysis tables from the other processed files, without network
+python scripts/fetch_data.py releases   # upstream releases; newer releases are added if it is run later
 python scripts/fetch_data.py history    # image history; clones repo-info (about 400 MB)
-python scripts/fetch_data.py releases   # upstream releases; the result changes when new versions are released
-python scripts/fetch_data.py dockerhub  # current state of old tags; the result can change as well
+python scripts/fetch_data.py dockerhub  # current state of old tags; it can change if it is run later
+python scripts/fetch_data.py tables     # analysis tables from the files above, without network
 ```
 
 ## Repository structure

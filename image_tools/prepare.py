@@ -1,4 +1,4 @@
-"""Build the analysis tables for H1–H4 from the processed data, following HYPOTHESES.md (Revisions 1 and 2).
+"""Build the analysis tables for H1–H4 from the processed data, following HYPOTHESES.md (Revisions 1 to 3).
 
 =====================  ====================================================================
 :func:`select_releases`  which upstream releases are in the study, and why the others are not
@@ -153,6 +153,7 @@ def matched_blocks(table: pd.DataFrame, value: str) -> pd.DataFrame:
 
     A release is dropped for all variants together if ``value`` is missing in any of them. Censored waiting
     times are kept, because their capped value is known. ``release_month`` is the block for the resampling.
+    The columns are the variants defined in ``study.VARIANTS``, also if the table has no row for one of them.
 
     ``table`` must contain one repository only. PHP has no *slim* variant, so in a table with Python and PHP
     no release would be complete, and the result would be empty without any warning.
@@ -160,7 +161,9 @@ def matched_blocks(table: pd.DataFrame, value: str) -> pd.DataFrame:
     if table["repository"].nunique() != 1:
         raise ValueError(f"select one repository first, found: {sorted(table['repository'].unique())}")
     wide = table.pivot(index=["repository", "version", "release_month"], columns="variant", values=value)
-    return wide.dropna().reset_index("release_month")
+    repository = table["repository"].iloc[0]
+    variants = [variant.name for variant in study.VARIANTS if variant.repository == repository]
+    return wide.reindex(columns=variants).dropna().reset_index("release_month")
 
 
 def superseded_times(events: pd.DataFrame, releases: pd.DataFrame) -> pd.DataFrame:
@@ -295,7 +298,8 @@ def staleness(selected: pd.DataFrame, events: pd.DataFrame, releases: pd.DataFra
     unknown_in_outage = (
         in_gap(table["superseded_at"], outages) | in_gap(table["exact_changed_at"], outages)
         # A tag could have changed unseen between its last known change and the reference date. For the
-        # exact-version tag, Docker Hub can rule this out. The floating tag has moved on since then.
+        # exact-version tag, Docker Hub makes this unlikely if it still shows the same image (a change and a
+        # return to the old image would stay unseen). The floating tag has moved on since then.
         | (exact_outage & table["hub_check"].ne("same"))
         | overlaps_gap(table["floating_changed_at"], table["reference_at"], outages))
     table["status"] = "included"

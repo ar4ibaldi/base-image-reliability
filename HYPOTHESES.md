@@ -143,10 +143,10 @@ influence what we decide to test" was too strong.
 | | Original | Revised | Role |
 |---|---|---|---|
 | **Scope** | Python, PHP, Java and .NET images from several providers | **Docker Official Images only:** Python, PHP and Java. .NET, Red Hat and Chainguard images are excluded, because no equivalent historical data was identified for them | — |
-| **H1** | Lag differs between providers | Lag differs between **variants of the same release** | Confirmatory |
+| **H1** | Lag differs between providers | Lag differs between **variants of the same release** | Confirmatory (use of the test changed in Revision 3) |
 | **H2** | Security releases are faster, all languages | The same, **PHP only** | Exploratory |
 | **H3** | Rebuild cadence differs between providers and variants | Observed rebuild rate differs between **variants of the same release** | Confirmatory |
-| **H4** | Floating tags are fresher than pinned tags | Superseded exact-version tags are staler than the floating tag, **with verified coverage** | Confirmatory |
+| **H4** | Floating tags are fresher than pinned tags | Superseded exact-version tags are staler than the floating tag, **with verified coverage** | Confirmatory (descriptive since Revision 3) |
 | **H5** | More rebuilds, fewer vulnerabilities | **Withdrawn** | — |
 
 #### Study design
@@ -376,26 +376,36 @@ had been calculated. The total numbers of rebuilds per variant had been seen ear
 **Two tests cannot do their job with this data.** No hypothesis, measure or data value is changed. What changes is how the results of H1 and H4 are used.
 
 **What was already known.** This revision was made **after** looking at parts of the results, during a review of the finished tables. Known were: in
-how many releases the variants of H1 and H3 differ, and for H1 also when; the sign of all differences in H4; and the smallest p-values that the planned H1 tests can reach. The size of the differences in H3 and H4 was not known,
-and no H3 test had been calculated. The changes below only make the claims weaker. None of them can turn a result into a significant one.
+how many releases the variants of H1 and H3 differ, and for H1 also when; the sign of all differences in H4; the smallest p-values that the planned H1 tests can reach; and for H2 the share of quick releases among all PHP releases
+(77 %), but not its split into security and other releases. The size of the differences in H4 was not known.
+
+For H3, the total numbers of rebuilds per variant were known from Revision 2. After this revision, a check of operating system versions also showed the number of rebuilds per
+variant, about twice as many for Debian as for Alpine. The paired H3 differences had not been calculated, and no H3 test either. The H3 test was fixed in Revision 1, before any of these numbers were seen, and is not changed.
+
+The changes below only make the claims weaker. None of them can turn a result into a significant one.
 
 **H1: the planned test cannot find a difference.**
 
 - In 68 of 73 Python releases and 92 of 95 PHP releases, all variants were first observed at the **same time**, in the same run of the bot.
-- The few releases that differ fall into two calendar months for each language. The block permutation has almost nothing to exchange: the smallest p-value it can reach is 0.67 for
-  Python and 1.0 for PHP. The test could not be significant at $\alpha = 0.05$, whatever the true difference is.
+- The few releases that differ fall into two calendar months for each language. The block permutation has almost nothing to exchange. Given the observed values, the smallest p-value it can reach is 0.67 for
+  Python and 1.0 for PHP. Even with any other values in these two months, the limits would be $1/6$ and $1/2$. So the test could not be significant at $\alpha = 0.05$.
 - The planned tests are still calculated and reported, but a non-significant result says **nothing** here. The answer to H1 is the mean paired difference with its
   confidence interval, compared with the 1-day threshold, and the share of releases whose variants were first seen together.
-- Differences shorter than the interval between two runs of the bot (a few hours) cannot be seen. "First seen together" does not mean "published at the same moment".
+- There are two different limits. The **statistical** one is the small number of blocks with a difference. The **measurement** one is the bot: differences shorter than the interval between two of its runs (a few hours) cannot be
+  seen. "First seen together" does not mean "published at the same moment".
+- The confidence interval describes differences in the **observed** waiting times. The bootstrap cannot recover differences that the bot did not see, and with so few differing releases the interval can be very narrow. A
+  narrow interval is therefore no proof that the images were published at the same time.
 
-**H4: the planned test cannot fail.**
+**H4: the planned test only confirms a known policy.**
 
 - After a release is superseded, its floating tag moves to the new release, while the old tag is retired and not rebuilt. All 121 old tags had been retired by the
-  reference date. None changed after it was superseded, and the floating tag always did. So every difference $D_r$ is positive by construction, and the sign-flip p-value is the
-  smallest possible one, $1/2^{11} = 1/2048$, without telling us anything new.
+  reference date. None changed after it was superseded, and the floating tag always did.
+- So all observed differences $D_r$ are positive, as expected from this policy, and the sign-flip p-value is the smallest possible one, $1/2^{11} = 1/2048$. This was not guaranteed by the method: an old tag could have been rebuilt. But the test adds little to what
+  the policy already says. The open questions are how large the difference is and how much it varies.
 - H4 therefore becomes **descriptive**. No p-value is used as evidence. The size of the difference with its confidence interval was already named as the main result in Revision 1.
 
-**Multiple tests.** H1 Python, H1 PHP, H3 Python and H3 PHP remain. The Holm correction still counts **five** tests, as planned, so that removing H4 does not make it easier for H3 to be significant.
+**Multiple tests.** H1 Python, H1 PHP, H3 Python and H3 PHP remain. In the Holm correction, H4 enters with $p = 1$. This is a placeholder for the withdrawn test, not a calculated p-value. So the smallest of the
+other p-values is still multiplied by five, as planned, and removing H4 does not make it easier for H3 to be significant.
 
 **Delay of the observations.** Revision 1 announced layer times as supplementary information about this delay. Docker Hub also gives the push time for the last image of each retired tag, which measures the
 delay directly. The notebook reports both: the direct measurement for the images that have one, and the layer times for all first images.

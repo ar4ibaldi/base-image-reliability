@@ -1,4 +1,4 @@
-"""Fixed limits of the study, as written in HYPOTHESES.md (Revisions 1 and 2).
+"""Fixed limits of the study, as written in HYPOTHESES.md (Revisions 1 to 3).
 
 They are in one place so that every step uses the same values.
 """

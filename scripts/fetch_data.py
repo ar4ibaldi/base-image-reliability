@@ -76,7 +76,7 @@ def fetch_history() -> None:
     tag_columns = ["repository", "variant", "kind", "branch", "tag"]
     events = pd.concat(event_tables, ignore_index=True)
     events = events[[*tag_columns, "observed_at", "event", "status", "version", "runtime_version", "digest",
-                     "size_bytes", "layers_pushed_at", "commit"]]
+                     "size_bytes", "os_version", "layers_pushed_at", "commit"]]
     tags = pd.concat(tag_tables, ignore_index=True)
     tags = tags[[*tag_columns, *tags.columns.difference(tag_columns, sort=False)]]
     gaps = repo_info.observation_gaps(repo_dir, *limits, min_hours=study.GAP_HOURS)

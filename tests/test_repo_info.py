@@ -147,6 +147,20 @@ def test_real_files_from_both_ends_of_the_period(name, version, digest_start):
     assert image.layers_pushed_at is not None
 
 
+@pytest.mark.parametrize("name, os_version", [
+    ("python_2024", None),           # not recorded at that time
+    ("python_2026", "3.23"), ("php_2026", "3.23"), ("temurin_2024", "22.04"), ("temurin_2026", "26.04"),
+    ("corretto_2026", None),         # Amazon Linux does not record it
+])
+def test_operating_system_version(name, os_version):
+    text = (FIXTURES / f"{name}.md").read_text(encoding="utf-8")
+    assert repo_info.parse_tag_file(text).os_version == os_version
+
+
+def test_debian_code_name():
+    assert repo_info.parse_tag_file(SAMPLE).os_version == "bookworm"
+
+
 @pytest.mark.parametrize("name", ["not_published", "empty_index"])
 def test_real_files_of_tags_without_any_image_yet(name):
     assert repo_info.read_version((FIXTURES / f"{name}.md").read_text(encoding="utf-8")) == ("not_published", None)

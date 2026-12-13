@@ -50,6 +50,11 @@ _LAYER_PUSHED_RE = re.compile(r"Last Modified: (?P<date>[A-Z][a-z]{2}, \d{2} [A-
 _VERSION_RE = re.compile(
     r"^(?:ENV (?:PYTHON|PHP|JAVA)_VERSION=(?P<env>\S+)|ARG version=(?P<arg>\S+))\s*$", re.MULTILINE)
 
+# The version of the operating system: Debian code name, Alpine or Ubuntu version. repo-info shows it for Debian
+# and Alpine only since the end of 2024, because older images were built in a way that did not record it.
+_OS_RE = re.compile(r"debian\.sh --arch '\w+' out/ '(?P<debian>\w+)'|alpine-minirootfs-(?P<alpine>\d+\.\d+)"
+                    r"|org\.opencontainers\.image\.version=(?P<ubuntu>\d+\.\d+)")
+
 # A tag without any image yet: either the tag does not exist, or it was just created and is still an
 # empty list ("Platforms: 0") to which no platform has been added
 _NOT_PUBLISHED_RE = re.compile(r"^(?:\*\*does not exist\*\*|-\s+Platforms: 0\s*$)", re.MULTILINE)
@@ -70,6 +75,7 @@ class PlatformImage:
     digest: str                       # platform-specific image digest (what actually runs)
     size_bytes: int | None            # compressed size
     runtime_version: str | None       # e.g. "3.13.1", "8.3.12", "jdk-21.0.13+9", "21.0.13.1.2-1"
+    os_version: str | None            # e.g. "trixie", "3.22", "24.04"
     layers_pushed_at: pd.Timestamp | None  # registry time of the newest layer (UTC)
 
 
@@ -107,12 +113,14 @@ def parse_tag_file(text: str, platform: str = PLATFORM) -> PlatformImage | None:
 
     size = _SIZE_RE.search(section)
     version = _VERSION_RE.search(section)
+    os_version = _OS_RE.search(section)
     pushed = [parsedate_to_datetime(m.group("date")) for m in _LAYER_PUSHED_RE.finditer(section)]
 
     return PlatformImage(
         digest=digest.group("digest"),
         size_bytes=int(size.group("bytes")) if size else None,
         runtime_version=(version.group("env") or version.group("arg")) if version else None,
+        os_version=next(filter(None, os_version.groups())) if os_version else None,
         layers_pushed_at=pd.Timestamp(max(pushed)).tz_convert("UTC") if pushed else None,
     )
 
@@ -276,11 +284,13 @@ def tag_history(repo_dir: Path, repository: str, tags: list[str], since: str, un
             "digest": image.digest if image else None,
             "size_bytes": image.size_bytes if image else None,
             "runtime_version": image.runtime_version if image else None,
+            "os_version": image.os_version if image else None,
             "layers_pushed_at": image.layers_pushed_at if image else None,
             "commit": change.commit,
         })
     return pd.DataFrame(rows, columns=["repository", "tag", "observed_at", "baseline", "status", "digest",
-                                       "size_bytes", "runtime_version", "layers_pushed_at", "commit"])
+                                       "size_bytes", "runtime_version", "os_version",
+                                       "layers_pushed_at", "commit"])
 
 
 def read_version(text: str | None, path: str = "") -> tuple[str, PlatformImage | None]:
@@ -416,7 +426,7 @@ def summarise_tags(history: pd.DataFrame, events: pd.DataFrame) -> pd.DataFrame:
 def load_history_table(path: Path) -> pd.DataFrame:
     """Read ``image_events.csv`` or ``image_tags.csv``. Tags, branches and versions are read as text: as
     numbers, the tag ``3.10`` would become ``3.1``."""
-    text = dict.fromkeys(["tag", "branch", "runtime_version", "version"], str)
+    text = dict.fromkeys(["tag", "branch", "runtime_version", "version", "os_version"], str)
     table = pd.read_csv(path, dtype=text)
     for column in table.columns[table.columns.str.endswith("_at")]:
         table[column] = pd.to_datetime(table[column], utc=True, format="ISO8601")

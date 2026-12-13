@@ -75,11 +75,14 @@ def observation_delay(hub: pd.DataFrame, events: pd.DataFrame) -> pd.DataFrame:
     """How long after the push to Docker Hub did repo-info first record an image?
 
     This can be measured only for the **last** image of every retired tag, because Docker Hub keeps the push
-    time of the current image only. The digest must be the same in both sources. Baseline images are left
+    time of the current image only. The image on Docker Hub must be the last one in repo-info. If it is an older one,
+    the tag was set back, and the push time could belong to this later step. Baseline images are left
     out, because their first observation is the start of the study.
     """
-    first_seen = (events[events["kind"].eq("exact") & events["digest"].notna()].sort_values("observed_at")
-                  .drop_duplicates(["repository", "tag", "digest"]))
+    seen = events[events["kind"].eq("exact") & events["digest"].notna()].sort_values("observed_at")
+    last_digest = seen.drop_duplicates(["repository", "tag"], keep="last")[["repository", "tag", "digest"]]
+    first_seen = (seen.drop_duplicates(["repository", "tag", "digest"])
+                  .merge(last_digest, on=["repository", "tag", "digest"], validate="one_to_one"))
     images = hub.merge(first_seen, left_on=["repository", "tag", "hub_digest"],
                        right_on=["repository", "tag", "digest"], validate="one_to_one")
     images = images[images["event"].ne("baseline")].copy()

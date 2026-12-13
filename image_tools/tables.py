@@ -10,7 +10,7 @@ import pandas as pd
 PROCESSED = Path(__file__).resolve().parents[1] / "data" / "processed"
 
 # Read as text: as numbers, the branch "3.10" would become 3.1 and be mixed up with Python 3.1
-_TEXT = ["branch", "version", "runtime_version", "tag", "floating_tag"]
+_TEXT = ["branch", "version", "runtime_version", "tag", "floating_tag", "os_version"]
 _TIME_PREFIXES = ("window_start", "window_end", "gap_start", "gap_end")
 _BOOLEAN = ["security", "quick", "active_support"]  # True, False or unknown
 

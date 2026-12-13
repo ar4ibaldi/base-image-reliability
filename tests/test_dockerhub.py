@@ -66,3 +66,13 @@ def test_observation_delay_uses_the_first_observation_of_the_same_image():
     delay = dockerhub.observation_delay(hub, events)
     assert delay["tag"].tolist() == ["3.13.1"]          # 3.13.2 has another image, 3.12.1 is from the baseline
     assert delay["delay_hours"].tolist() == [1.5]
+
+
+def test_observation_delay_ignores_a_tag_that_was_set_back_to_an_older_image():
+    events = pd.DataFrame({
+        "repository": "python", "variant": "debian", "kind": "exact", "tag": "3.13.1", "digest": ["a", "b"],
+        "event": ["first_image", "rebuild"],
+        "observed_at": pd.to_datetime(["2024-12-05", "2024-12-25"], utc=True)})
+    hub = pd.DataFrame({"repository": ["python"], "tag": ["3.13.1"], "hub_digest": ["a"],
+                        "hub_pushed_at": pd.to_datetime(["2024-12-04"], utc=True)})
+    assert dockerhub.observation_delay(hub, events).empty
