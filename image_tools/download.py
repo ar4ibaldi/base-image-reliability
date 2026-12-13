@@ -96,5 +96,5 @@ def write_manifest(entries: list[ManifestEntry], path: Path, root: Path) -> pd.D
     manifest = pd.DataFrame([asdict(entry) for entry in entries])
     manifest["path"] = [str(Path(p).resolve().relative_to(root.resolve())) for p in manifest["path"]]
     path.parent.mkdir(parents=True, exist_ok=True)
-    manifest.to_csv(path, index=False)
+    manifest.to_csv(path, index=False, lineterminator="\n")
     return manifest

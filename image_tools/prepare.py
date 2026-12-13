@@ -148,6 +148,21 @@ def availability(selected: pd.DataFrame, events: pd.DataFrame, support: pd.DataF
     return table.drop(columns=["match", "first_event", "layers_pushed_at"])
 
 
+def matched_blocks(table: pd.DataFrame, value: str) -> pd.DataFrame:
+    """One row per release, one column per variant, for the comparisons **within** a release (H1, H3).
+
+    A release is dropped for all variants together if ``value`` is missing in any of them. Censored waiting
+    times are kept, because their capped value is known. ``release_month`` is the block for the resampling.
+
+    ``table`` must contain one repository only. PHP has no *slim* variant, so in a table with Python and PHP
+    no release would be complete, and the result would be empty without any warning.
+    """
+    if table["repository"].nunique() != 1:
+        raise ValueError(f"select one repository first, found: {sorted(table['repository'].unique())}")
+    wide = table.pivot(index=["repository", "version", "release_month"], columns="variant", values=value)
+    return wide.dropna().reset_index("release_month")
+
+
 def superseded_times(events: pd.DataFrame, releases: pd.DataFrame) -> pd.DataFrame:
     """When each version was superseded: first observation of a **later** release of the same branch, in the
     same repository and variant. Empty if this has not happened."""
@@ -260,10 +275,14 @@ def staleness(selected: pd.DataFrame, events: pd.DataFrame, releases: pd.DataFra
     for extra in (removed, hub.set_index(["repository", "tag"])):
         table = table.merge(extra, on=["repository", "tag"], how="left", validate="many_to_one")
 
+    # Was the tag itself still listed on the reference date? (A tag without a reference date is not used anyway.)
+    listed = pd.Series([pd.isna(row.reference_at)
+                        or tag_listed_at(events, row.repository, row.tag, row.reference_at)
+                        for row in table.itertuples()], index=table.index)
+
     # Docker Hub: does the tag still show the image it had on the reference date? This is not needed if
     # the tag was still listed on that date and repo-info had no outage since its last known change.
     outages = gaps[gaps["outage"]]
-    listed = table["removed_at"].isna() | (table["removed_at"] > table["reference_at"])
     exact_outage = overlaps_gap(table["exact_changed_at"], table["reference_at"], outages)
     table["hub_check"] = (compare(table["exact_digest"], table["result"], table["hub_digest"])
                           .mask(listed & ~exact_outage, "not needed"))

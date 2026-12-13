@@ -1,0 +1,3 @@
+# Same line endings on every system. Otherwise Windows would change the CSV files and their checksums.
+* text=auto eol=lf
+*.png binary

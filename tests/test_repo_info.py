@@ -139,7 +139,7 @@ FIXTURES = Path(__file__).parent / "fixtures"
     ("corretto_2026", "21.0.11.10-1", "654f0c967481"),
 ])
 def test_real_files_from_both_ends_of_the_period(name, version, digest_start):
-    status, image = repo_info.read_version((FIXTURES / f"{name}.md").read_text())
+    status, image = repo_info.read_version((FIXTURES / f"{name}.md").read_text(encoding="utf-8"))
     assert status == "image"
     assert image.runtime_version == version
     assert image.digest.startswith(f"sha256:{digest_start}")
@@ -149,7 +149,18 @@ def test_real_files_from_both_ends_of_the_period(name, version, digest_start):
 
 @pytest.mark.parametrize("name", ["not_published", "empty_index"])
 def test_real_files_of_tags_without_any_image_yet(name):
-    assert repo_info.read_version((FIXTURES / f"{name}.md").read_text()) == ("not_published", None)
+    assert repo_info.read_version((FIXTURES / f"{name}.md").read_text(encoding="utf-8")) == ("not_published", None)
+
+
+def test_reason_of_every_commit():
+    other_platform = SAMPLE.replace(ARM64_DIGEST, "sha256:" + "d" * 64)
+    layer_time = other_platform.replace("20:43:44 GMT", "21:00:00 GMT")
+    build_metadata = layer_time + f"\n### `python:3.13.1-slim` - unknown; unknown\n$ docker pull python@{INDEX_DIGEST}\n"
+    new_image = build_metadata.replace(AMD64_DIGEST, "sha256:" + "e" * 64)
+    versions = ["**does not exist** (yet?)", SAMPLE, other_platform, layer_time, build_metadata, new_image, None]
+    assert repo_info.commit_reasons(versions) == [
+        "tag created", "new amd64 image", "only other platforms", "only other details", "only other details",
+        "new amd64 image", "tag removed"]
 
 
 # --- events ---------------------------------------------------------------------------------
@@ -167,7 +178,7 @@ def _events(*rows):
 
 
 def test_unchanged_digest_is_not_an_event():
-    # The second and the fourth commit only changed other platforms.
+    # The second and the fourth commit did not change the amd64 image.
     assert _events(("a", "3.13.1"), ("a", "3.13.1"), ("b", "3.13.1"), ("b", "3.13.1")) \
         == ["first_image", "rebuild"]
 

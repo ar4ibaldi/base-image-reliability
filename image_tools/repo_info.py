@@ -19,7 +19,8 @@ This module has two parts:
 3. **Turning observations into events** (:func:`image_events`): first image, rebuild, new runtime version,
    tag no longer listed.
 
-Only the ``linux/amd64`` platform is used. A commit is made when *any* platform of a tag changes, so
+Only the ``linux/amd64`` platform is used. A commit is also made when only another platform changes, or only a
+detail such as the registry time of a layer (see :func:`commit_reasons`), so
 counting commits would overstate how often the amd64 image changes.
 """
 
@@ -130,7 +131,8 @@ def clone(url: str, repo_dir: Path, commit: str) -> None:
 
 def _git(repo_dir: Path, *args: str) -> str:
     """Run a git command in ``repo_dir`` and return its standard output."""
-    result = subprocess.run(["git", "-C", str(repo_dir), *args], capture_output=True, text=True)
+    result = subprocess.run(["git", "-C", str(repo_dir), *args], capture_output=True, text=True,
+                            encoding="utf-8")
     if result.returncode != 0:
         raise RuntimeError(f"git {args[0]} failed: {result.stderr.strip()}")
     return result.stdout
@@ -313,6 +315,36 @@ def observation_gaps(repo_dir: Path, since: str, until: str, commit: str = "HEAD
     return gaps[gaps["hours"] > min_hours].round({"hours": 2}).reset_index(drop=True)
 
 
+def platform_digests(text: str) -> dict[str, str]:
+    """Digest of every platform in one version of a tag file. Build metadata, which repo-info lists as the
+    platform ``unknown``, is not an image and is left out."""
+    digests = {}
+    for header in _SECTION_RE.finditer(text):
+        digest = _DIGEST_RE.search(text, header.end())
+        if digest and not header["platform"].startswith("unknown"):
+            digests[header["platform"]] = digest["digest"]
+    return digests
+
+
+def commit_reasons(texts: list[str | None]) -> list[str]:
+    """Why was each version of a tag file committed? ``texts`` are its versions in order, ``None`` = deleted."""
+    reasons, previous = [], None
+    for text in texts:
+        current = platform_digests(text) if text is not None else None
+        if current is None:
+            reasons.append("tag removed")
+        elif previous is None:
+            reasons.append("tag created")
+        elif current.get(PLATFORM) != previous.get(PLATFORM):
+            reasons.append("new amd64 image")
+        elif current != previous:
+            reasons.append("only other platforms")
+        else:
+            reasons.append("only other details")
+        previous = current
+    return reasons
+
+
 # --------------------------------------------------------------------------------------------
 # From observations to events
 # --------------------------------------------------------------------------------------------
@@ -334,7 +366,7 @@ def image_events(history: pd.DataFrame) -> pd.DataFrame:
     * ``unavailable``: the tag was removed, or has no amd64 image any more
     * ``returned``: the same image as before, after it was unavailable
 
-    Commits that only changed other platforms, and planned tags without an image, are dropped.
+    Commits that did not change the amd64 image, and planned tags without an image, are dropped.
     """
     history = history.sort_values(["repository", "tag", "observed_at"], ignore_index=True, kind="stable")
     tag = [history["repository"], history["tag"]]

@@ -1,4 +1,5 @@
 file,rows,source,source_commit,created_at,sha256
-image_events.csv,4852,https://github.com/docker-library/repo-info.git,f1d6822445735df9b9a94551d6afd9131c47c6b6,2026-12-12T14:20:00+00:00,806ac4d3dae1f6f97e65827e31f2bbeab5428cf4fd3726760f6160fa4cc094ad
-image_tags.csv,592,https://github.com/docker-library/repo-info.git,f1d6822445735df9b9a94551d6afd9131c47c6b6,2026-12-12T14:20:00+00:00,592664acd75bd2f25a295bfd81e9f987bfefcfa1f3b398ef159dcb12ec736dd4
-observation_gaps.csv,107,https://github.com/docker-library/repo-info.git,f1d6822445735df9b9a94551d6afd9131c47c6b6,2026-12-12T14:20:00+00:00,70fdbbf52ea573c5ff092cfc5564b1ec29ffb385c5c745e378b3033c6576f45d
+image_events.csv,4852,https://github.com/docker-library/repo-info.git,f1d6822445735df9b9a94551d6afd9131c47c6b6,2026-12-13T11:47:31+00:00,806ac4d3dae1f6f97e65827e31f2bbeab5428cf4fd3726760f6160fa4cc094ad
+image_tags.csv,592,https://github.com/docker-library/repo-info.git,f1d6822445735df9b9a94551d6afd9131c47c6b6,2026-12-13T11:47:31+00:00,592664acd75bd2f25a295bfd81e9f987bfefcfa1f3b398ef159dcb12ec736dd4
+observation_gaps.csv,107,https://github.com/docker-library/repo-info.git,f1d6822445735df9b9a94551d6afd9131c47c6b6,2026-12-13T11:47:31+00:00,70fdbbf52ea573c5ff092cfc5564b1ec29ffb385c5c745e378b3033c6576f45d
+pilot_observations.csv,49,https://github.com/docker-library/repo-info.git,f1d6822445735df9b9a94551d6afd9131c47c6b6,2026-12-13T11:47:31+00:00,9c4fa83e19244ac4c4115257237ae81895f26221afe88378a586076bdebb5e79

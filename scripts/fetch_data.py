@@ -37,8 +37,8 @@ def fetch_releases() -> None:
     release_table, support_table, manifest = releases.fetch_all(session, RAW / "releases")
 
     PROCESSED.mkdir(parents=True, exist_ok=True)
-    release_table.to_csv(PROCESSED / "upstream_releases.csv", index=False)
-    support_table.to_csv(PROCESSED / "runtime_support.csv", index=False)
+    release_table.to_csv(PROCESSED / "upstream_releases.csv", index=False, lineterminator="\n")
+    support_table.to_csv(PROCESSED / "runtime_support.csv", index=False, lineterminator="\n")
     download.write_manifest(manifest, PROCESSED / "manifest_releases.csv", ROOT)
 
     print(f"{len(release_table)} releases, {len(support_table)} branches, {len(manifest)} raw files")
@@ -84,15 +84,23 @@ def fetch_history() -> None:
     gaps["outage"] = exact_hours > study.OUTAGE_HOURS
 
     PROCESSED.mkdir(parents=True, exist_ok=True)
+    # All observations of one tag, to show in the notebook how observations become events
+    pilot = repo_info.tag_history(repo_dir, "python", [study.PILOT_TAG], *limits)
+    versions = repo_info.file_changes(repo_dir, [repo_info.tag_path("python", study.PILOT_TAG)], *limits)["oid"]
+    texts = repo_info.read_blobs(repo_dir, versions.tolist())
+    pilot["reason"] = repo_info.commit_reasons([texts.get(oid) for oid in versions])
+    pilot = pilot[["tag", "observed_at", "status", "runtime_version", "digest", "reason", "commit"]]
+
     manifest = []
-    for name, table in {"image_events": events, "image_tags": tags, "observation_gaps": gaps}.items():
+    for name, table in {"image_events": events, "image_tags": tags, "observation_gaps": gaps,
+                        "pilot_observations": pilot}.items():
         path = PROCESSED / f"{name}.csv"
-        table.to_csv(path, index=False)
+        table.to_csv(path, index=False, lineterminator="\n")
         manifest.append({"file": path.name, "rows": len(table), "source": study.REPO_INFO_URL,
                          "source_commit": study.REPO_INFO_COMMIT,
                          "created_at": pd.Timestamp.now(tz="UTC").isoformat(timespec="seconds"),
                          "sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
-    pd.DataFrame(manifest).to_csv(PROCESSED / "manifest_history.csv", index=False)
+    pd.DataFrame(manifest).to_csv(PROCESSED / "manifest_history.csv", index=False, lineterminator="\n")
     print(f"total: {len(tags)} tags, {tags['observations'].sum()} observations, {len(events)} events, "
           f"{len(gaps)} gaps of more than {study.GAP_HOURS} hours, {gaps['outage'].sum()} outage")
 
@@ -102,7 +110,7 @@ def fetch_dockerhub() -> None:
     tags = repo_info.load_history_table(PROCESSED / "image_tags.csv")
     retired = tags[tags["kind"].eq("exact") & tags["last_status"].eq("removed")]
     table, manifest = dockerhub.fetch_tags(download.make_session(), retired, RAW / "dockerhub")
-    table.to_csv(PROCESSED / "dockerhub_tags.csv", index=False)
+    table.to_csv(PROCESSED / "dockerhub_tags.csv", index=False, lineterminator="\n")
     download.write_manifest(manifest, PROCESSED / "manifest_dockerhub.csv", ROOT)
     print(f"{len(table)} retired tags:", table["result"].value_counts().to_dict())
 
@@ -123,7 +131,7 @@ def build_tables() -> None:
         "h4_staleness": prepare.staleness(selected, events, release_table, hub, gaps),
     }
     for name, table in tables.items():
-        table.to_csv(PROCESSED / f"{name}.csv", index=False)
+        table.to_csv(PROCESSED / f"{name}.csv", index=False, lineterminator="\n")
 
     pd.set_option("display.width", 200, "display.max_columns", 20)
     print(pd.crosstab(selected["selection"], selected["repository"]), "\n")

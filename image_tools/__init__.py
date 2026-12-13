@@ -7,4 +7,6 @@ Modules:
     releases   upstream release dates and support dates in one table
     dockerhub  current state of retired tags on Docker Hub
     prepare    inclusion rules and the analysis tables for H1-H4
+    tables     load the processed tables with the right types
+    plots      charts of the notebook
 """

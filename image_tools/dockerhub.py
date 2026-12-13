@@ -69,3 +69,19 @@ def load_tags(path: Path) -> pd.DataFrame:
     table = pd.read_csv(path, dtype={"tag": str})
     table["hub_pushed_at"] = pd.to_datetime(table["hub_pushed_at"], utc=True, format="ISO8601")
     return table
+
+
+def observation_delay(hub: pd.DataFrame, events: pd.DataFrame) -> pd.DataFrame:
+    """How long after the push to Docker Hub did repo-info first record an image?
+
+    This can be measured only for the **last** image of every retired tag, because Docker Hub keeps the push
+    time of the current image only. The digest must be the same in both sources. Baseline images are left
+    out, because their first observation is the start of the study.
+    """
+    first_seen = (events[events["kind"].eq("exact") & events["digest"].notna()].sort_values("observed_at")
+                  .drop_duplicates(["repository", "tag", "digest"]))
+    images = hub.merge(first_seen, left_on=["repository", "tag", "hub_digest"],
+                       right_on=["repository", "tag", "digest"], validate="one_to_one")
+    images = images[images["event"].ne("baseline")].copy()
+    images["delay_hours"] = (images["observed_at"] - images["hub_pushed_at"]).dt.total_seconds() / 3600
+    return images[["repository", "variant", "tag", "event", "hub_pushed_at", "observed_at", "delay_hours"]]

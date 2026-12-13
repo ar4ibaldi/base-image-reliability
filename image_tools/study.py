@@ -16,6 +16,8 @@ REPO_INFO_COMMIT = "f1d6822445735df9b9a94551d6afd9131c47c6b6"
 OBSERVATION_START = "2024-01-01T00:00:00Z"
 OBSERVATION_END = "2026-12-11T16:46:25Z"  # time of REPO_INFO_COMMIT: the snapshot
 
+PILOT_TAG = "3.13.1-slim"  # the only tag whose full history was seen before the hypotheses were revised
+
 # Upstream releases in the study: from 1 January 2024 to 31 October 2026
 RELEASES_FROM = "2024-01-01T00:00:00Z"
 RELEASES_BEFORE = "2026-11-01T00:00:00Z"

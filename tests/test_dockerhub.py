@@ -50,3 +50,19 @@ def test_push_times_with_different_precision_are_read_as_times(tmp_path):
     assert table["tag"].tolist() == ["3.10", "3.11", "3.12"]
     assert table["hub_pushed_at"][0] < table["hub_pushed_at"][1]
     assert pd.isna(table["hub_pushed_at"][2])
+
+
+def test_observation_delay_uses_the_first_observation_of_the_same_image():
+    events = pd.DataFrame({
+        "repository": "python", "variant": "debian", "kind": "exact",
+        "tag": ["3.13.1", "3.13.1", "3.13.2", "3.12.1"], "digest": ["a", "b", "c", "d"],
+        "event": ["first_image", "rebuild", "first_image", "baseline"],
+        "observed_at": pd.to_datetime(["2024-12-05", "2024-12-25 03:00", "2025-02-05", "2024-01-01"],
+                                      utc=True, format="ISO8601")})
+    hub = pd.DataFrame({
+        "repository": "python", "tag": ["3.13.1", "3.13.2", "3.12.1"], "hub_digest": ["b", "other", "d"],
+        "hub_pushed_at": pd.to_datetime(["2024-12-25 01:30", "2025-02-04", "2023-12-20"],
+                                        utc=True, format="ISO8601")})
+    delay = dockerhub.observation_delay(hub, events)
+    assert delay["tag"].tolist() == ["3.13.1"]          # 3.13.2 has another image, 3.12.1 is from the baseline
+    assert delay["delay_hours"].tolist() == [1.5]

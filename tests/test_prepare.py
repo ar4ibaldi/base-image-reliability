@@ -107,6 +107,23 @@ def test_quick_means_by_the_end_of_the_next_day():
     assert quick[("8.3.1", "debian")] and not quick[("8.3.2", "debian")] and not quick[("8.3.1", "alpine")]
 
 
+def test_matched_blocks_are_complete():
+    # B has an unknown value in one variant, C was never seen in Alpine (censored, capped at 30 days)
+    table = pd.DataFrame({
+        "repository": "php", "release_month": "2024-03", "version": list("AABBCC"),
+        "variant": ["debian", "alpine"] * 3, "waiting_days_30": [1, 2, 1, None, 1, 30]})
+    blocks = prepare.matched_blocks(table, "waiting_days_30")
+    assert blocks.index.get_level_values("version").tolist() == ["A", "C"]
+    assert blocks["alpine"].tolist() == [2, 30]
+
+
+def test_matched_blocks_need_one_repository():
+    table = pd.DataFrame({"repository": ["php", "python"], "release_month": "2024-03", "version": ["A", "B"],
+                          "variant": ["debian", "slim"], "waiting_days_30": [1, 2]})
+    with pytest.raises(ValueError, match="one repository"):
+        prepare.matched_blocks(table, "waiting_days_30")
+
+
 def test_active_support_is_evaluated_on_the_release_date():
     result = _availability(_releases(v1="2025-12-31", v2="2026-01-01"),
                            ("debian", "8.3.1", "2026-01-01", "first_image", "8.3.1", "a"))
@@ -291,3 +308,11 @@ def test_same_image_that_was_pushed_again_later_is_flagged():
     # The last known change of the exact-version tag is 21 March.
     assert _staleness(pushed_at="2024-07-01").loc["8.3.1", "hub_pushed_later"]
     assert not _staleness(pushed_at="2024-03-20").loc["8.3.1", "hub_pushed_later"]
+
+
+def test_tag_that_was_removed_and_restored_is_judged_on_the_reference_date():
+    # Removed on 1 April, restored in August and removed again: not listed on 30 June, so Docker Hub is needed.
+    rows = [*PAIR, ("debian", "8.3.1", "2024-08-01", "returned", "8.3.1", "b"),
+            ("debian", "8.3.1", "2024-09-01", "unavailable", None, None)]
+    pair = _staleness(rows, hub=("error", None)).loc["8.3.1"]
+    assert (pair["hub_check"], pair["status"]) == ("error", "Docker Hub: cannot be checked")
