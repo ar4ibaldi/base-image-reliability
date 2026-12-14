@@ -33,9 +33,12 @@ in a given period. They are not a guarantee that any image is "safe".
 
 - **Availability:** half of the Python and PHP images were observed within about 1.2 days after a release. No practically important
   difference was found between Debian, Debian slim and Alpine.
-- **Rebuilds:** Debian images are rebuilt about 0.9 times per 30 days more often than Alpine images.
-- **Pinned versions:** 90 days after a newer version appeared, the old exact-version tag was 91 days staler than the floating tag.
-  None of the 121 old tags was updated again.
+- **Security releases (exploratory):** PHP security releases were more often available by the end of the next day, but the
+  difference depends on the chosen limit.
+- **Rebuilds:** Debian images get about 0.9 more rebuilds per 30 days than Alpine images. The difference is statistically
+  significant, but its practical importance is inconclusive.
+- **Pinned versions:** 90 days after a newer version appeared, the old exact-version tag was a median of 91 days staler than the
+  floating tag. No further update was observed for any of the 121 old Python and PHP tags.
 
 ![Age of the image behind an exact-version tag and its floating tag](figures/06_staleness_over_time.png)
 
