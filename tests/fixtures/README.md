@@ -4,7 +4,7 @@ Real tag files from [docker-library/repo-info](https://github.com/docker-library
 (Apache License 2.0), unchanged. They check that the parser works on the file format of both the start and
 the end of the observation period.
 
-| File | Tag file in `repos/` | repo-info commit |
+| File | Tag file in `repos/` | `repo-info` commit |
 |---|---|---|
 | `python_2024.md`, `python_2026.md` | `python/remote/3.12-alpine.md` | `202a697c5f40`, `019226010be7` |
 | `php_2024.md`, `php_2026.md` | `php/remote/8.3-cli-alpine.md` | `202a697c5f40`, `019226010be7` |

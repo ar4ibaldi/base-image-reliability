@@ -29,6 +29,18 @@ The goal is a set of evidence-based guidelines for developers: how soon after a 
 expected, how often the variants are rebuilt, and what pinning a tag really means. The guidelines describe maintenance behaviour observed
 in a given period. They are not a guarantee that any image is "safe".
 
+## Main results
+
+- **Availability:** half of the Python and PHP images were observed within about 1.2 days after a release. No practically important
+  difference was found between Debian, Debian slim and Alpine.
+- **Rebuilds:** Debian images are rebuilt about 0.9 times per 30 days more often than Alpine images.
+- **Pinned versions:** 90 days after a newer version appeared, the old exact-version tag was 91 days staler than the floating tag.
+  None of the 121 old tags was updated again.
+
+![Age of the image behind an exact-version tag and its floating tag](figures/06_staleness_over_time.png)
+
+So there is no tag that is right for every service. The notebook compares both strategies and gives questions to decide for each service.
+
 ## Research questions
 
 1. **Responsiveness:** after an upstream release, how long does it take until an image containing
@@ -75,12 +87,12 @@ version, tag and date.
 | php.net releases API | Release dates of PHP versions, and which releases are security releases |
 | Eclipse Adoptium API | Release dates of Temurin binaries |
 | GitHub releases of `corretto/corretto-NN` | Release dates of Amazon Corretto binaries |
-| Docker Hub API | Current state of old tags: did they change after repo-info stopped listing them, and how long after the push did repo-info record their last image? |
+| Docker Hub API | Current state of old tags: did they change after `repo-info` stopped listing them, and how long after the push did `repo-info` record their last image? |
 | endoflife.date API | Support and end-of-life dates of runtime branches |
 
 An earlier version of this README stated that the git history of `docker-library/official-images`
 records every rebuild. That was wrong: an official image is also rebuilt when its parent image is
-updated, without any commit there. This is why repo-info is used instead. Its git history also needs
+updated, without any commit there. This is why `repo-info` is used instead. Its git history also needs
 care: a commit is also made when only another platform or only a detail such as a layer time changes, so only changes of the `linux/amd64` image are
 counted (for `python:3.13.1-slim`: 49 commits, but only 5 different `linux/amd64` images, which means 4 rebuilds). It is a record of observations, so an
 image replaced between two observations is not seen.
@@ -102,7 +114,7 @@ git clone https://github.com/ar4ibaldi/base-image-reliability.git
 cd base-image-reliability
 python3 -m venv .venv
 source .venv/bin/activate            # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+pip install -r requirements.txt      # or requirements-lock.txt for exactly the tested versions
 
 pytest                               # run the tests
 jupyter lab base_image_reliability.ipynb
@@ -130,7 +142,8 @@ base-image-reliability/
 ├── figures/                       # Charts saved by the notebook
 ├── tests/                         # pytest tests
 ├── HYPOTHESES.md                  # Hypotheses and their documented revisions
-├── requirements.txt
+├── requirements.txt               # Needed packages
+├── requirements-lock.txt          # Exact versions of the final test run
 └── README.md
 ```
 

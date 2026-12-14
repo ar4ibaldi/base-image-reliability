@@ -205,6 +205,28 @@ def staleness_over_time(events: pd.DataFrame, exact_tag: str, floating_tag: str,
     return fig
 
 
+def availability_table(shares: pd.DataFrame) -> plt.Figure:
+    """Table in colour: share of releases (0 to 1) with an image after some days. Rows are repositories,
+    columns are days."""
+    colors = plt.matplotlib.colors.LinearSegmentedColormap.from_list(
+        "blue", ["#f4f9ff", "#84b9f3", "#257de0", "#0e3d7e"])
+    fig, ax = plt.subplots(figsize=(8.5, 3.2))
+    ax.pcolormesh(shares.to_numpy(dtype=float), cmap=colors, vmin=0, vmax=1, edgecolor="white", linewidth=2)
+    for row, values in enumerate(shares.to_numpy(dtype=float)):
+        for column, share in enumerate(values):
+            ax.text(column + 0.5, row + 0.5, f"{share:.0%}", ha="center", va="center", fontsize=11,
+                    color="white" if share > 0.55 else TEXT)
+    ax.set_xticks([i + 0.5 for i in range(shares.shape[1])],
+                  [f"{day} day{'s' if day > 1 else ''}" for day in shares.columns])
+    ax.set_yticks([i + 0.5 for i in range(len(shares))], [REPOSITORY_NAMES[name] for name in shares.index], color=TEXT)
+    ax.invert_yaxis()
+    ax.xaxis.tick_top()
+    ax.grid(False)
+    ax.spines["bottom"].set_visible(False)
+    ax.set_title("Share of releases with an observed image after …", pad=22)
+    return fig
+
+
 def survival_curves(curves: dict[str, pd.Series], cap: float) -> plt.Figure:
     """Kaplan–Meier curves. ``curves`` maps a repository to its curve (index: days)."""
     fig, ax = plt.subplots(figsize=(8.5, 3.8))

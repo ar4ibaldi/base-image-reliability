@@ -161,7 +161,7 @@ influence what we decide to test" was too strong.
 | H4 evaluation | 90 days after the tag is superseded (see *Definitions*). Only tags superseded by 12 September 2026 |
 | Significance level | $\alpha = 0.05$ |
 
-**Branches.** A Python or PHP branch is eligible for a release if repo-info was listing the floating
+**Branches.** A Python or PHP branch is eligible for a release if `repo-info` was listing the floating
 tags of that branch, in all compared variants, at the time of the release. Java uses the long-term-support
 branches 11, 17 and 21, which both vendors published during the whole period.
 
@@ -188,12 +188,12 @@ own runtime into an image, not which vendor delivers an OpenJDK fix first.
 |---|---|
 | python.org, php.net, Adoptium, GitHub releases of Corretto | When a runtime version was released |
 | `docker-library/repo-info` git history | When each image was observed, and when a tag was no longer listed |
-| Docker Hub API (current state) | Check for H4: did an image change after repo-info stopped listing its tag? |
+| Docker Hub API (current state) | Check for H4: did an image change after `repo-info` stopped listing its tag? |
 | endoflife.date | Support phase of a branch **on the release date**, not today |
 
 #### Definitions
 
-repo-info is a **record of observations, not a complete log of the registry**. An image that was replaced
+`repo-info` is a **record of observations, not a complete log of the registry**. An image that was replaced
 between two observations is never seen. All measures below are therefore *observed* values. The short
 names are used in the notebook with these meanings.
 
@@ -207,7 +207,7 @@ names are used in the notebook with these meanings.
   The first observation is an upper bound for the real publication time. The `Last Modified` time of the newest
   image layer is reported as supplementary information about how loose this bound may be. It is not used in any
   test, because layers can be shared between images and the time may belong to an earlier upload.
-  - Image not seen by the snapshot, although repo-info was covering the branch: **right-censored**.
+  - Image not seen by the snapshot, although `repo-info` was covering the branch: **right-censored**.
   - Branch not eligible: **excluded**.
   - Coverage unknown, or time not recoverable: **missing**, counted and reported. Missing is not the same as
     censored: such a release never gets the value 30 in H1.
@@ -220,7 +220,7 @@ names are used in the notebook with these meanings.
   repository and variant. The upstream release date of the next patch is not used.
 - **Staleness** $S$ of a tag on a date: days since its last observed image change. If the image never changed, the
   first observation of the tag is used.
-- **Gaps:** periods of more than 24 hours without any repo-info commit are listed, and results that depend on an
+- **Gaps:** periods of more than 24 hours without any `repo-info` commit are listed, and results that depend on an
   event inside such a gap are repeated without it. This is only an indicator for the whole repository: a commit
   shows that the bot was running, not that it checked every tag.
 
@@ -282,13 +282,13 @@ names are used in the notebook with these meanings.
 - $H_0$: the differences $D_r$ are symmetric around zero. $H_1$: they tend to be positive (one-sided).
 - **Data:** `python` (Debian) and `php` (`cli`, Debian), one pair per release. Other variants and Java are described.
   The floating tag must still be listed on the reference date.
-- **Coverage:** repo-info stops listing a tag when it leaves the maintained image definitions, often soon after it is
+- **Coverage:** `repo-info` stops listing a tag when it leaves the maintained image definitions, often soon after it is
   superseded. The tag can still be pulled, so "no longer listed" does **not** mean "never changed again".
   Every such tag is therefore compared with its current `linux/amd64` image on Docker Hub:
 
   | Docker Hub result | Meaning | In the analysis |
   |---|---|---|
-  | Same digest as last seen in repo-info | Consistent with no later change | Included |
+  | Same digest as last seen in `repo-info` | Consistent with no later change | Included |
   | Different digest | The tag changed later | Missing, unless the time can be recovered |
   | Tag not found | Cannot be checked | Missing |
   | API error after retries | Cannot be checked | Missing |
@@ -344,7 +344,7 @@ coverage of the scanner's database. This is left for future work.
 **One rule changed: how observation gaps are detected.** The hypotheses, measures and tests are the same.
 
 **Reason.** While the analysis tables were checked, ten retired tags had a different image on Docker Hub than the last one in
-repo-info, and all ten had been pushed between 15 and 22 July 2025. The cause is an outage: from **13 July to
+`repo-info`, and all ten had been pushed between 15 and 22 July 2025. The cause is an outage: from **13 July to
 14 August 2025** (33 days) the bot kept committing other files, but did not update a single tag file. The old rule counted
 *any* commit, so it did not see this. Image changes that were found when the bot resumed were recorded on 14 August, not at
 their real publication times. Changes in between may have been missed entirely.
@@ -355,7 +355,7 @@ had been calculated. The total numbers of rebuilds per variant had been seen ear
 
 **New rule.**
 
-- A **gap** is a period of more than 24 hours in which no tag file of any repository in repo-info was updated. Most gaps are quiet
+- A **gap** is a period of more than 24 hours in which no tag file of any repository in `repo-info` was updated. Most gaps are quiet
   weekends. As before, results that depend on an event in a gap are repeated without it. A change is recorded shortly *after* a gap,
   so events up to 3 hours after its end are included.
 - A gap of more than 7 days is an **outage**. This limit is an operational definition for this study. There is only
