@@ -202,7 +202,7 @@ names are used in the notebook with these meanings.
   `python:3.13.1-slim` there are 49 commits, but only 5 different `linux/amd64` images: the first one and 4 rebuilds.
 - **First-observed availability lag** (short: *lag*) of release $r$ in variant $v$:
 
-  $$L_{r,v} = t^{\text{observed}}_{r,v} - t^{\text{upstream}}_{r}$$
+  $$L_{r,v} = t_{r,v}^{\text{observed}} - t_{r}^{\text{upstream}}$$
 
   The first observation is an upper bound for the real publication time. The `Last Modified` time of the newest
   image layer is reported as supplementary information about how loose this bound may be. It is not used in any
@@ -212,7 +212,7 @@ names are used in the notebook with these meanings.
   - Coverage unknown, or time not recoverable: **missing**, counted and reported. Missing is not the same as
     censored: such a release never gets the value 30 in H1.
   - Negative lags (image observed before the upstream release time) are kept in the data set and described.
-- **Waiting time:** $W_{r,v} = \max(0,\, L_{r,v})$. If the image was there before the release time, a user did not have to wait.
+- **Waiting time:** $W_{r,v} = \max(0, L_{r,v})$. If the image was there before the release time, a user did not have to wait.
 - **Observed rebuild:** an observed image change without a change of the runtime version. It shows
   maintenance *activity*. It does not prove that security updates were installed: the cause can also be
   a changed build configuration.
@@ -229,10 +229,10 @@ names are used in the notebook with these meanings.
 - $H_0$: for the same upstream release, the lag does not depend on the variant.
 - $H_1$: at least one variant differs.
 - **Unit:** one upstream release, observed in every variant (a matched block).
-- **Measure:** the waiting time capped at 30 days, $Y_{r,v} = \min(W_{r,v},\,30)$. A release that did not appear within
+- **Measure:** the waiting time capped at 30 days, $Y_{r,v} = \min(W_{r,v}, 30)$. A release that did not appear within
   30 days stays in the data with the value 30. Its mean is the **restricted mean time to
   availability**, which is also the area under the Kaplan–Meier curve up to 30 days:
-  $\mathbb{E}[\min(W, 30)] = \int_0^{30} S_W(t)\,dt$, where $S_W(t) = P(W > t)$. This identity needs $W \ge 0$,
+  $\mathbb{E}[\min(W, 30)] = \int_0^{30} S_W(t) \thinspace dt$, where $S_W(t) = P(W > t)$. This identity needs $W \ge 0$,
   which is why the waiting time is used here and not the signed lag.
 - **Test:** Python (three variants): **Friedman** statistic. PHP (two variants): **Wilcoxon signed-rank**
   statistic. The p-values come from the block permutation described under *Statistical rules*.
@@ -270,7 +270,7 @@ names are used in the notebook with these meanings.
   the window **common to all variants**: from the last first observation until the first variant is superseded or removed,
   or until the snapshot (11 December 2026) if neither has happened. Windows shorter than 14 days are excluded, and their number is reported.
 - **Weighting:** the mean of the rates gives every release the same weight, so it describes a typical release. As a check, the pooled rate
-  $R_v^{\text{pooled}} = 30 \, \dfrac{\sum_r N_{r,v}}{\sum_r T_r}$, which describes a typical day of observation, is also reported.
+  $R_v^{\text{pooled}} = 30 \cdot \dfrac{\sum_r N_{r,v}}{\sum_r T_r}$, which describes a typical day of observation, is also reported.
 - **Test and estimate:** as in H1 (Friedman for Python, Wilcoxon signed-rank for PHP, block permutation,
   mean paired difference with a confidence interval). Repositories are compared descriptively.
 - **Practically important difference:** 1 rebuild per 30 days.
@@ -322,7 +322,7 @@ coverage of the scanner's database. This is left for future work.
 - **What these tests assume.** Under $H_0$, the variant labels are exchangeable within a block (H1, H3), and the
   block's differences are as likely to have the opposite sign (H4). Blocks account for *some* of the dependence in time. They do not
   remove it, because neighbouring months and quarters can still be related.
-- **Number of permutations.** H4: all sign combinations. H1, H2 and H3: $B = 10\,000$ random permutations with
+- **Number of permutations.** H4: all sign combinations. H1, H2 and H3: $B = 10{,}000$ random permutations with
   $\hat p = \dfrac{b + 1}{B + 1}$, where $b$ is the number of permutations with a statistic at least as extreme as
   the observed one. The $+1$ counts the observed arrangement itself, so the p-value can never be zero.
 - **Confidence intervals** (95 %) come from a bootstrap that resamples the same blocks (months for H1 and H3, quarters for H4, release dates for H2).
